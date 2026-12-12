@@ -1,6 +1,6 @@
 # ═══════════════════════════════════════════════════════════════
 #  StarNabula — Apache .htaccess
-#  https://starnabula.tech
+#  https://starnabula.co.ke
 #  Covers: HTTPS · non-www · security headers · compression ·
 #          caching · MIME types · bot blocking · error pages
 # ═══════════════════════════════════════════════════════════════
@@ -15,18 +15,18 @@ ServerSignature Off
   RewriteEngine On
   RewriteBase /
 
-  # Force HTTPS (handles both direct and proxy/load-balancer)
-  RewriteCond %{HTTPS} off [OR]
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Redirect every hostname to the canonical domain, preserving paths and queries.
+  RewriteCond %{HTTP_HOST} !^starnabula\.co\.ke$ [NC]
+  RewriteRule ^ https://starnabula.co.ke%{REQUEST_URI} [R=301,L,NE]
+
+  # Force HTTPS when the request is not already HTTPS at the origin or proxy.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://starnabula.co.ke%{REQUEST_URI} [R=301,L,NE]
 
   # Hide index.html — redirect /index.html → /
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
-
-  # Force non-www  (www → starnabula.tech)
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
   # Remove trailing slash (except root)
   RewriteCond %{REQUEST_FILENAME} !-d

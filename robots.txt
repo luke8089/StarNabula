@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://starnabula.tech/sitemap.xml
+Sitemap: https://starnabula.co.ke/sitemap.xml

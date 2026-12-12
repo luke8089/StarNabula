@@ -1,14 +1,14 @@
 {
-  "name": "SpaceBridge Creative Studio",
-  "short_name": "SpaceBridge",
-  "description": "Web design, mobile apps, branding, graphic design & print, Nairobi, Kenya.",
+  "name": "StarNabula",
+  "short_name": "StarNabula",
+  "description": "Software development, ERP systems, web and mobile apps, and IT support in Nairobi, Kenya.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#080809",
   "theme_color": "#080809",
   "orientation": "any",
   "lang": "en-KE",
-  "categories": ["design", "business", "productivity"],
+  "categories": ["business", "productivity", "technology"],
   "icons": [
     {
       "src": "images/favicon.png",
