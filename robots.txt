@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
+# Canonical host
+Host: starnabula.co.ke
+
 # Sitemaps
 Sitemap: https://starnabula.co.ke/sitemap.xml

@@ -265,7 +265,7 @@ FileETag None
 # ────────────────────────────────────────────────────────────────
 <IfModule mod_rewrite.c>
   RewriteCond %{HTTP_REFERER} !^$
-  RewriteCond %{HTTP_REFERER} !^https://(www\.)?starnabula\.tech [NC]
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?starnabula\.co\.ke [NC]
   RewriteCond %{HTTP_REFERER} !^https?://localhost [NC]
   RewriteCond %{HTTP_REFERER} !^https?://127\.0\.0\.1 [NC]
   RewriteRule \.(png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2)$ - [F,NC,L]
