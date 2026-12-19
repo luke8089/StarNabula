@@ -47,8 +47,6 @@
   ════════════════════════════════════════════ -->
   <meta name="geo.region" content="KE-30" />
   <meta name="geo.placename" content="Nairobi, Kenya" />
-  <meta name="geo.position" content="-1.3192;36.8264" />
-  <meta name="ICBM" content="-1.3192, 36.8264" />
   <meta name="language" content="English" />
   <meta name="content-language" content="en-KE" />
   <link rel="alternate" hreflang="en" href="https://starnabula.co.ke/" />
@@ -364,7 +362,7 @@
         "url": [
           "https://starnabula.co.ke/#hero",
           "https://starnabula.co.ke/#about",
-          "https://starnabula.co.ke/#portfolio",
+          "https://starnabula.co.ke/portfolio",
           "https://starnabula.co.ke/#gallery",
           "https://starnabula.co.ke/#contact"
         ]
@@ -387,492 +385,14 @@
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" as="script" />
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" as="script" />
 
-  <link rel="stylesheet" href="output.css?v=2" />
+  <link rel="stylesheet" href="output.css?v=3" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   <!-- apply saved theme before paint to prevent flash -->
   <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='#ebe8e1';});}})()</script>
-  <style>
-    /* ── THEME VARIABLES ── */
-    :root {
-      --red:#005dfd; --blue:#4d8dff; --primary:#005dfd;
-      --bg:#080809; --bg-alt:#060608; --bg-dd:#0d0d11; --card-img-bg:#0d0d10;
-      --fg:#f0f0ee;
-      --border:rgba(255,255,255,.07); --border-md:rgba(255,255,255,.1); --border-lg:rgba(255,255,255,.14);
-      --muted-1:rgba(255,255,255,.28); --muted-2:rgba(255,255,255,.35); --muted-3:rgba(255,255,255,.4); --muted-4:rgba(255,255,255,.45); --muted-6:rgba(255,255,255,.65);
-      --cursor-dot:#fff; --cursor-ring:rgba(255,255,255,.35);
-      --svc-stroke:rgba(255,255,255,.1); --svc-stroke-h:rgba(255,255,255,.35);
-      --proc-gap:rgba(255,255,255,.07);
-      --field-border:rgba(255,255,255,.13); --field-error:rgba(248,113,113,.8); --counter:rgba(255,255,255,.22);
-      color-scheme:dark;
-    }
-    [data-theme="light"] {
-      /* every text shade below is at least 4.5:1 on both page backgrounds */
-      /* soft warm stone rather than near-white, to cut glare */
-      --red:#0052e6; --primary:#0052e6; --blue:#1a56d6;
-      --bg:#ebe8e1; --bg-alt:#e3dfd6; --bg-dd:#f2efe9; --card-img-bg:#d6d1c7;
-      --fg:#111110;
-      --border:rgba(0,0,0,.09); --border-md:rgba(0,0,0,.14); --border-lg:rgba(0,0,0,.2);
-      --muted-1:rgba(0,0,0,.58); --muted-2:rgba(0,0,0,.6); --muted-3:rgba(0,0,0,.6); --muted-4:rgba(0,0,0,.64); --muted-6:rgba(0,0,0,.76);
-      --cursor-dot:#111110; --cursor-ring:rgba(0,0,0,.3);
-      --svc-stroke:rgba(0,0,0,.12); --svc-stroke-h:rgba(0,0,0,.4);
-      --proc-gap:rgba(0,0,0,.09);
-      --field-border:rgba(0,0,0,.24); --field-error:#b71c1c; --counter:rgba(0,0,0,.58);
-      color-scheme:light;
-    }
-
-    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-    html { background:var(--bg); overflow-x:hidden; }
-    body { background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; overflow-x:hidden; }
-
-    /* noise */
-    body::before { content:''; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.025;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size:160px; }
-
-    /* cursor - desktop only */
-    @media (pointer:fine) {
-      body { cursor:none; }
-      #cursor      { position:fixed; width:8px; height:8px; background:var(--cursor-dot); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-      #cursor-ring { position:fixed; width:34px; height:34px; border:1px solid var(--cursor-ring); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,border-color .3s; }
-    }
-
-    /* progress */
-    #progress { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--red),var(--blue)); z-index:200; transform-origin:left; transform:scaleX(0); }
-
-    /* scrollbar */
-    ::-webkit-scrollbar { width:3px; }
-    ::-webkit-scrollbar-track { background:var(--bg); }
-    ::-webkit-scrollbar-thumb { background:var(--border-md); border-radius:2px; }
-
-    /* marquee */
-    .marquee-track { display:flex; white-space:nowrap; animation:marquee 24s linear infinite; }
-    .marquee-track.rev { animation-direction:reverse; }
-    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-    @keyframes spin { to{transform:rotate(360deg)} }
-    /* kill browser autofill background on contact form inputs */
-    #contact-form input:-webkit-autofill,
-    #contact-form input:-webkit-autofill:hover,
-    #contact-form input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #080809 inset !important;
-      box-shadow: 0 0 0 1000px #080809 inset !important;
-      -webkit-text-fill-color: #fff !important;
-      transition: background-color 5000s ease-in-out 0s;
-    }
-    [data-theme="light"] #contact-form input:-webkit-autofill,
-    [data-theme="light"] #contact-form input:-webkit-autofill:hover,
-    [data-theme="light"] #contact-form input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #ebe8e1 inset !important;
-      box-shadow: 0 0 0 1000px #ebe8e1 inset !important;
-      -webkit-text-fill-color: #111110 !important;
-    }
-    #contact-form input::placeholder,
-    #contact-form textarea::placeholder { color:var(--muted-1); }
-
-    /* Hover styles */
-    .mob-social-link { color:var(--muted-3); transition:color .2s; }
-    .mob-social-link:hover { color:var(--fg); }
-    .view-work-btn:hover { color:var(--fg) !important; border-color:var(--border-md) !important; }
-    .port-more-btn-el:hover { border-color:var(--muted-6) !important; color:var(--fg) !important; }
-
-    /* hero title */
-    .hero-title { font-size:clamp(2.4rem,12vw,13rem); font-weight:900; line-height:.88; letter-spacing:-.04em; user-select:none; -webkit-user-select:none; }
-    /* NABULA line: two SVGs sized in em so they keep the old text metrics
-       (1em glyph box trimmed to the .88 line height, .16em word space) */
-    #hl2 { display:flex; align-items:flex-start; }
-    #hl2 svg { display:block; height:1em; width:auto; margin-block:-.06em; overflow:visible; }
-    #hl2 #bridge-e { margin-left:.1592em; }
-    #hl2 path { fill:none; stroke:#005dfd; stroke-width:clamp(1px,.2vw,2px); vector-effect:non-scaling-stroke; }
-    .sr-only-text { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-
-    /* idx label */
-    .idx { font-size:.68rem; letter-spacing:.18em; color:var(--muted-1); font-weight:600; text-transform:uppercase; }
-
-    /* tag pill */
-    .tag { display:inline-block; font-size:.65rem; letter-spacing:.12em; font-weight:600; padding:3px 9px; border:1px solid var(--border-lg); border-radius:999px; color:var(--muted-4); text-transform:uppercase; }
-
-    /* section rule */
-    .s-rule { border:none; border-top:1px solid var(--border); }
-
-    /* service row */
-    .svc-row { border-top:1px solid var(--border); transition:border-color .35s; }
-    .svc-row:last-child { border-bottom:1px solid var(--border); }
-    .svc-row:hover { border-color:var(--svc-stroke-h); }
-    /* service numbers are Inter Black outlines as SVG paths, so JS can
-       draw each digit's line in turn (see "service numbers" in main.js) */
-    .svc-num { font-size:clamp(1.6rem,7vw,6rem); line-height:1; display:inline-flex; }
-    .svc-num svg { height:1em; width:auto; display:block; overflow:visible; }
-    .svc-num path { fill:none; stroke:#005dfd; stroke-width:1; vector-effect:non-scaling-stroke; transition:stroke .35s; }
-    .svc-row:hover .svc-num path { stroke:var(--svc-stroke-h); }
-    .svc-arrow { transition:transform .4s cubic-bezier(.23,1,.32,1); }
-    .svc-row:hover .svc-arrow { transform:rotate(0deg) !important; }
-
-    /* service detail dropdown - slides in from top border */
-    .svc-detail { display:grid; grid-template-rows:0fr; transition:grid-template-rows .48s cubic-bezier(.23,1,.32,1); }
-    .svc-row:hover .svc-detail { grid-template-rows:1fr; }
-    .svc-detail-inner { overflow:hidden; }
-    .svc-detail-body { padding:0 0 28px 0; transform:translateY(-14px); opacity:0; transition:transform .42s cubic-bezier(.23,1,.32,1) .06s, opacity .36s ease .06s; }
-    .svc-row:hover .svc-detail-body { transform:translateY(0); opacity:1; }
-
-    /* work/gallery image zoom */
-    .zoom-wrap { overflow:hidden; }
-    .zoom-wrap img,.zoom-wrap .inner { transition:transform .75s cubic-bezier(.23,1,.32,1),filter .4s; }
-    .zoom-wrap:hover img,.zoom-wrap:hover .inner { transform:scale(1.06); filter:grayscale(0%) !important; }
-
-    /* stats */
-    .stat-num { font-size:clamp(1.9rem,9vw,7rem); font-weight:900; line-height:1; letter-spacing:-.04em; }
-
-    /* cta title */
-    .cta-title { font-size:clamp(1.8rem,9vw,9rem); font-weight:900; line-height:.9; letter-spacing:-.04em; }
-
-    /* filter tab */
-    .ftab { font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:7px 14px; border:1px solid var(--border-md); color:var(--muted-2); cursor:pointer; transition:all .22s; white-space:nowrap; }
-    .ftab.on,.ftab:hover { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-
-    /* dropdown */
-    .dd-wrap { position:relative; }
-    /* invisible bridge fills the gap so mouse doesn't leave hover zone */
-    .dd-wrap::after { content:''; position:absolute; top:100%; left:-20px; right:-20px; height:20px; }
-    .dd-menu { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%) translateY(4px); background:var(--bg-dd); border:1px solid var(--border-md); min-width:170px; padding:5px 0; opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; transition-delay:0s; z-index:80; }
-    .dd-wrap:hover .dd-menu { opacity:1; pointer-events:all; transform:translateX(-50%) translateY(0); transition-delay:0s; }
-    /* delay the hide so it doesn't vanish the instant mouse leaves */
-    .dd-menu { transition:opacity .25s ease .1s, transform .25s ease .1s; }
-    .dd-wrap:hover .dd-menu { transition:opacity .18s ease 0s, transform .18s ease 0s; }
-    .dd-menu a { display:flex; align-items:center; gap:8px; padding:9px 16px; font-size:.67rem; letter-spacing:.13em; text-transform:uppercase; font-weight:600; color:var(--muted-3); white-space:nowrap; transition:color .2s,background .2s; }
-    .dd-menu a:hover { color:var(--fg); background:var(--border); }
-    .dd-dot { width:4px; height:4px; border-radius:50%; background:var(--muted-1); flex-shrink:0; transition:background .2s; }
-    .dd-menu a:hover .dd-dot { background:var(--blue); }
-
-    /* mobile menu */
-    #mob-menu { position:fixed; inset:0; background:var(--bg); z-index:90; display:flex; flex-direction:column; justify-content:center; padding:36px 28px; transform:translateX(105%); transition:transform .52s cubic-bezier(.23,1,.32,1); }
-    #mob-menu.open { transform:translateX(0); }
-    .mob-link { font-size:clamp(2rem,9vw,3.2rem); font-weight:900; letter-spacing:-.03em; color:var(--muted-1); text-transform:uppercase; line-height:1.25; transition:color .2s; display:block; }
-    .mob-link:hover { color:var(--fg); }
-    .mob-sub { display:flex; flex-wrap:wrap; gap:7px; padding:6px 0 16px 0; }
-    .mob-sub a { font-size:.65rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-1); padding:4px 10px; border:1px solid var(--border); border-radius:999px; transition:color .2s,border-color .2s; }
-    .mob-sub a:hover { color:var(--fg); border-color:var(--muted-2); }
-
-    /* hamburger lines */
-    .hb span { display:block; height:1.5px; background:var(--fg); border-radius:2px; transition:all .3s cubic-bezier(.23,1,.32,1); }
-
-    /* scroll-drop animation (was incorrectly in body) */
-    @keyframes sdrop{0%{transform:translateY(-100%)}50%{transform:translateY(0)}100%{transform:translateY(100%)}}
-
-    /* gsap reveal helpers (initial states set by JS) */
-    .r-up,.r-left,.r-right,.r-fade { will-change:opacity,transform; }
-
-    /* process grid gap */
-    .proc-grid { display:grid; grid-template-columns:1fr; gap:1px; background:var(--proc-gap); }
-    .proc-grid, .proc-cell { user-select:none; -webkit-user-select:none; }
-    @media(min-width:768px){ .proc-grid { grid-template-columns:repeat(4,1fr); } }
-    .proc-cell { background:var(--bg); padding:28px 24px; }
-    @media(min-width:1024px){ .proc-cell { padding:36px 32px; } }
-
-    /* gallery masonry - CSS grid trick */
-    .gal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    @media(min-width:640px){ .gal-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .gal-tall { grid-row:span 2; }
-    .gal-wide { grid-column:span 2; }
-
-    /* magnetic */
-    .mag { transition:transform .3s cubic-bezier(.23,1,.32,1); display:inline-flex; }
-
-    /* cr-letter spans - each letter of CREATIVE */
-    .cr-letter, #studio-word {
-      display: inline-block;
-      background: linear-gradient(165deg, #fff 0%, rgba(77,141,255,.6) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* ── SERVICE DETAIL MODAL ── */
-    #svc-modal { position:fixed; inset:0; z-index:250; display:flex; align-items:center; justify-content:center; padding:18px; opacity:0; pointer-events:none; transition:opacity .32s ease; }
-    #svc-modal.open { opacity:1; pointer-events:all; }
-    .svc-modal-backdrop { position:absolute; inset:0; background:rgba(4,4,5,.74); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
-    .svc-modal-panel { position:relative; background:var(--bg); border:1px solid var(--border-lg); width:100%; max-width:780px; max-height:min(88vh,860px); max-height:min(88dvh,860px); overflow:hidden; display:flex; flex-direction:column; transform:translateY(26px) scale(.985); transition:transform .38s cubic-bezier(.23,1,.32,1); }
-    #svc-modal.open .svc-modal-panel { transform:translateY(0) scale(1); }
-    .svc-modal-body { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:clamp(26px,5vw,52px); }
-    .svc-modal-close { position:absolute; top:16px; right:16px; z-index:2; width:36px; height:36px; border-radius:50%; background:var(--bg); border:1px solid var(--border-md); color:var(--muted-3); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .2s,color .2s; flex-shrink:0; padding:0; }
-    .svc-modal-close:hover { border-color:var(--muted-4); color:var(--fg); }
-    .svc-modal-title { font-size:clamp(1.6rem,4.5vw,2.7rem); font-weight:900; letter-spacing:-.03em; line-height:1.05; margin:10px 0 16px; }
-    .svc-modal-intro { font-size:.875rem; line-height:1.7; color:var(--muted-4); max-width:560px; }
-    .svc-modal-rule { border:none; border-top:1px solid var(--border); margin:26px 0; }
-    .svc-modal-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
-    .svc-modal-tab { font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--border-md); background:transparent; color:var(--muted-2); cursor:pointer; transition:all .22s; }
-    .svc-modal-tab.on, .svc-modal-tab:hover { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-    .svc-modal-item-view { min-height:180px; }
-    .svc-modal-item-view h4 { font-size:clamp(1.1rem,2.6vw,1.5rem); font-weight:800; letter-spacing:-.01em; margin:10px 0 12px; }
-    .svc-modal-item-view p { font-size:.9rem; line-height:1.85; color:var(--muted-4); max-width:620px; }
-    /* service-row tags open the modal on their own item */
-    [data-svc-modal] .tag { cursor:pointer; transition:color .2s,border-color .2s; }
-    [data-svc-modal] .tag:hover { color:var(--fg); border-color:var(--muted-6); }
-    .svc-modal-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
-    .svc-modal-foot p { font-size:.75rem; line-height:1.7; color:var(--muted-3); max-width:400px; }
-    .svc-modal-cta { display:inline-flex; align-items:center; gap:10px; font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--border-lg); padding:13px 26px; color:var(--fg); transition:background .25s,color .25s,border-color .25s; white-space:nowrap; }
-    .svc-modal-cta:hover { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-    .svc-more-hint { display:block; margin-top:12px; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--primary); }
-
-    /* ── THEME TOGGLE BUTTON ── */
-    .theme-btn { width:32px; height:32px; border-radius:50%; background:transparent; border:1px solid var(--border-md); color:var(--muted-2); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .25s,color .25s; flex-shrink:0; padding:0; }
-    .theme-btn:hover { border-color:var(--muted-4); color:var(--fg); }
-    .theme-btn .icon-sun { display:none; }
-    .theme-btn .icon-moon { display:block; }
-    [data-theme="light"] .theme-btn .icon-sun { display:block; }
-    [data-theme="light"] .theme-btn .icon-moon { display:none; }
-
-    /* ── HERO BACKGROUND VIDEO ── */
-    #hero-video-wrap {
-      position:absolute; inset:0; z-index:0;
-      overflow:hidden; pointer-events:none; user-select:none;
-    }
-    #hero-bg {
-      position:absolute;
-      /* oversized: GSAP drives y:100 parallax + ~18px mouse drift on this
-         element, so the extra bleed keeps an edge from ever showing */
-      top:-130px; left:-26px;
-      width:calc(100% + 52px); height:calc(100% + 160px);
-      /* Tailwind preflight sets img,video{max-width:100%}, which clamped the
-         width back to 100% and left the right edge uncovered */
-      max-width:none; max-height:none;
-      object-fit:cover;
-      opacity:.45;
-      filter:saturate(.6) contrast(1.05) blur(1px);
-    }
-    .hero-vid-tint {
-      position:absolute; inset:0;
-      background:linear-gradient(140deg,rgba(8,9,12,.74) 0%,rgba(9,11,16,.64) 35%,rgba(8,8,9,.80) 100%);
-    }
-    .hero-vid-vignette {
-      position:absolute; inset:0;
-      background:radial-gradient(ellipse at 30% 40%,transparent 0%,rgba(6,6,8,.50) 75%);
-    }
-
-    /* on phones the star crowds the panel - drop it and let the
-       footage carry the background instead */
-    @media(max-width:767px) {
-      .hv-watermark { display:none; }
-    }
-
-    /* ── HERO VISUAL PANEL ── */
-    #hero-visual {
-      position: absolute;
-      /* mobile: full width, extends from below nav down to just above hero-content */
-      top: 68px; left: 0; right: 0; bottom: 268px;
-      min-height: 180px;
-      border-radius: 0;
-      overflow: visible;
-      z-index: 5;
-      will-change: opacity, transform;
-      /* mobile: fade all 4 edges so no border is visible */
-      -webkit-mask-image:
-        linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-      mask-image:
-        linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
-    }
-    @media(min-width:768px) {
-      #hero-visual {
-        top: 72px; right: 0; left: auto; bottom: 0;
-        width: 56%; height: auto; min-height: 0;
-        border-radius: 0;
-        -webkit-mask-image:
-          linear-gradient(to right,  transparent 0%, rgba(0,0,0,.45) 8%, black 20%),
-          linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 10%, black 22%, black 84%, rgba(0,0,0,.3) 94%, transparent 100%);
-        mask-image:
-          linear-gradient(to right,  transparent 0%, rgba(0,0,0,.45) 8%, black 20%),
-          linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 10%, black 22%, black 84%, rgba(0,0,0,.3) 94%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-composite: intersect;
-      }
-    }
-
-
-    /* phones: put the panel in the hero's flex column so it always ends
-       above the logo instead of sliding under it, and keep the stats row
-       out of the bottom fade and inside the screen width */
-    @media(max-width:767px) {
-      #hero-visual {
-        position:relative; top:auto; bottom:auto; left:auto; right:auto;
-        flex:1 1 auto; min-height:220px;
-        margin:calc(68px - 7rem) -1.25rem 14px;   /* undo #hero pt-28 / px-5 */
-        -webkit-mask-image:
-          linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 18%, black calc(100% - 8px), transparent 100%);
-        mask-image:
-          linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 18%, black calc(100% - 8px), transparent 100%);
-      }
-      #hv-stats { bottom:10px !important; padding:0 1.25rem !important; gap:8px !important; }
-      #hv-stats > div { gap:10px !important; }
-      #hv-stats .view-work-btn { padding:6px 10px !important; letter-spacing:.1em !important; }
-      .hv-text { bottom:62px !important; right:1.25rem !important; }
-      /* the panel's dark layers stop above the logo; carry the same depth
-         down behind the logo, heading and tagline so no edge shows */
-      html:not([data-theme="light"]) .hero-vid-vignette {
-        background:
-          linear-gradient(to bottom, transparent calc(100% - 640px), rgba(6,6,8,.86) calc(100% - 430px), rgba(6,6,8,.88) 100%),
-          radial-gradient(ellipse at 30% 40%,transparent 0%,rgba(6,6,8,.50) 75%);
-      }
-    }
-    @media(max-width:400px) {
-      #hv-stats > div { gap:7px !important; }
-      #hv-stats .view-work-btn { padding:5px 8px !important; letter-spacing:.06em !important; font-size:.55rem !important; gap:4px !important; }
-    }
-    @media(max-width:350px) {
-      #hv-stats .view-work-btn svg { display:none; }
-      #hv-stats > div > div > p:first-child { font-size:.9rem !important; }
-    }
-    @media(min-width:640px) and (max-width:767px) {
-      #hero-visual { margin-inline:-2rem; }   /* sm:px-8 */
-      #hv-stats, .hv-text { padding-inline:2rem !important; }
-      .hv-text { right:0 !important; }
-    }
-
-    /* ── mobile fixes ── */
-    @media(max-width:639px) {
-      /* clip about-section deco boxes so they don't bleed past viewport */
-      .about-deco-wrap { overflow:hidden; padding:14px; margin:-14px; }
-
-      /* filter tabs: single scrollable row instead of wrapping */
-      #ftabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
-      #ftabs::-webkit-scrollbar { display:none; }
-
-      /* service rows: tighten inner gap on small screens */
-      .svc-row .flex { gap:10px; }
-
-      /* hero bottom row: a little tighter */
-      #hero .mt-6 { margin-top:1.25rem; }
-
-      /* process cells: add breathing room */
-      .proc-cell { padding:22px 18px; }
-
-      /* stats: reduce gap between items */
-      .stat-num + .idx { margin-top:6px; }
-    }
-
-    /* ══════════════════════════════════════════
-       LIGHT MODE
-       Warm off-white pages and near-black text. Rules key on classes and
-       ids, not inline style text, because main.js rewrites some inline
-       styles at load (the image cards) and attribute matches then fail.
-    ══════════════════════════════════════════ */
-
-    /* nav: solid frosted bar once the page scrolls (class set in main.js); dark version is above */
-    #main-nav { transition:background-color .3s ease, box-shadow .3s ease; }
-    #main-nav.is-scrolled {
-      background:rgba(8,8,9,.82);
-      -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
-      box-shadow:0 1px 0 var(--border-md);
-    }
-    [data-theme="light"] #main-nav.is-scrolled {
-      background:rgba(235,232,225,.88);
-      -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
-      box-shadow:0 1px 0 var(--border-md);
-    }
-    [data-theme="light"] .dd-menu { box-shadow:0 14px 36px rgba(0,0,0,.1); }
-    [data-theme="light"] .mob-link { color:rgba(0,0,0,.78); }
-    [data-theme="light"] .mob-link:hover { color:var(--fg); }
-
-    /* text: Tailwind white utilities and inline white text → readable greys */
-    [data-theme="light"] .text-white { color:var(--fg) !important; }
-    [data-theme="light"] .text-white\/75 { color:rgba(0,0,0,.8) !important; }
-    [data-theme="light"] .text-white\/65 { color:rgba(0,0,0,.74) !important; }
-    [data-theme="light"] .text-white\/50,
-    [data-theme="light"] .text-white\/45,
-    [data-theme="light"] .text-white\/40,
-    [data-theme="light"] .text-white\/38,
-    [data-theme="light"] .text-white\/35,
-    [data-theme="light"] .text-white\/28 { color:rgba(0,0,0,.66) !important; }
-    [data-theme="light"] .hover\:text-white:hover { color:var(--fg) !important; }
-    [data-theme="light"] [style*="color:rgba(255,255,255,"] { color:rgba(0,0,0,.66) !important; }
-    [data-theme="light"] [style*="color:#fff"] { color:var(--fg) !important; }
-    [data-theme="light"] [style*="color:#005dfd"] { color:var(--primary) !important; }
-
-    /* section backgrounds and rules */
-    [data-theme="light"] [style*="background:#080809"] { background:var(--bg) !important; }
-    [data-theme="light"] [style*="background:#060608"] { background:var(--bg-alt) !important; }
-    [data-theme="light"] #manifesto-card { background:var(--bg) !important; box-shadow:0 -24px 60px rgba(0,0,0,.08) !important; }
-    [data-theme="light"] [style*="border-top:1px solid rgba(255,255,255,"],
-    [data-theme="light"] [style*="border-bottom:1px solid rgba(255,255,255,"],
-    [data-theme="light"] [style*="border-color:rgba(255,255,255,"] { border-color:var(--border) !important; }
-    [data-theme="light"] [style*="border:1px solid rgba(255,255,255,"] { border-color:var(--border-lg) !important; }
-
-    /* buttons */
-    [data-theme="light"] #main-nav a[href="#contact"] { border-color:rgba(0,0,0,.28) !important; }
-    [data-theme="light"] #main-nav a[href="#contact"]:hover,
-    [data-theme="light"] #form-btn:hover { background:var(--fg) !important; color:var(--bg) !important; border-color:var(--fg) !important; }
-    [data-theme="light"] #form-btn { border-color:rgba(0,0,0,.3) !important; color:var(--fg) !important; }
-    [data-theme="light"] #port-more-btn { border-color:rgba(0,0,0,.28) !important; color:rgba(0,0,0,.76) !important; }
-
-    /* ── hero: soft light wash over the footage so the dark type reads ── */
-    [data-theme="light"] #hero { background:var(--bg-alt) !important; }
-    [data-theme="light"] #hero-bg { opacity:.85; filter:grayscale(.25) brightness(.9) blur(1px); }
-    [data-theme="light"] .hero-vid-tint { background:linear-gradient(100deg,rgba(227,223,214,.8) 0%,rgba(227,223,214,.62) 40%,rgba(214,209,199,.4) 70%,rgba(214,209,199,.5) 100%); }
-    [data-theme="light"] .hero-vid-vignette { background:linear-gradient(to top,rgba(227,223,214,.85) 0%,rgba(227,223,214,.35) 38%,transparent 60%); }
-    [data-theme="light"] .hv-atmos,
-    [data-theme="light"] .hv-glow { display:none; }
-    [data-theme="light"] .hv-scrim { background:linear-gradient(to top,rgba(227,223,214,.9) 0%,rgba(227,223,214,.55) 30%,transparent 58%) !important; }
-    [data-theme="light"] .hv-watermark { opacity:.08 !important; }
-    /* the panel's bottom-edge fade also faded the stats row and the
-       Explore button on desktop; with no dark backing in light mode it can go
-       (the phone layout's 8px fade never reached them, so it stays) */
-    @media(min-width:768px) {
-      [data-theme="light"] #hero-visual {
-        -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 8%,black 20%);
-        mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 8%,black 20%);
-      }
-    }
-    [data-theme="light"] #hero-visual [style*="color:rgba(255,255,255,"] { color:rgba(0,0,0,.62) !important; }
-    [data-theme="light"] #hv-stats [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.16) !important; }
-    [data-theme="light"] #hero-visual .view-work-btn { color:rgba(0,0,0,.74) !important; border-color:rgba(0,0,0,.28) !important; }
-    [data-theme="light"] #hero-visual .view-work-btn:hover { color:var(--fg) !important; border-color:rgba(0,0,0,.55) !important; }
-    [data-theme="light"] .cr-letter,
-    [data-theme="light"] #studio-word { background:linear-gradient(165deg,#111110 0%,#005dfd 100%); -webkit-background-clip:text; background-clip:text; }
-    [data-theme="light"] #scroll-hint [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.12) !important; }
-    [data-theme="light"] #scroll-hint [style*="background:#fff"] { background:rgba(0,0,0,.7) !important; }
-
-    /* ── image cards keep their dark fade, so their labels stay white ── */
-    [data-theme="light"] .zoom-wrap { background:var(--card-img-bg) !important; }
-    [data-theme="light"] .zoom-wrap .text-white { color:#fff !important; }
-    [data-theme="light"] .zoom-wrap .tag { color:rgba(255,255,255,.92); border-color:rgba(255,255,255,.5); }
-    [data-theme="light"] .zoom-wrap .idx { color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.55); }
-    /* logo placeholder tiles (no photo yet) */
-    [data-theme="light"] .ph-tile { background:linear-gradient(135deg,#dcd7ce,#cbc5ba) !important; }
-    [data-theme="light"] .ph-tile img { opacity:.4 !important; filter:none !important; }
-    [data-theme="light"] .gal-logo-tile { background:var(--card-img-bg) !important; }
-
-    /* ── process, ticker, about ── */
-    [data-theme="light"] .proc-num { color:rgba(0,93,253,.55) !important; }
-    [data-theme="light"] .tick-word { color:rgba(0,0,0,.64) !important; }
-    [data-theme="light"] .tick-word[style*="color:rgba(0,"] { color:var(--blue) !important; }
-    [data-theme="light"] #about-img { background:linear-gradient(135deg,#d9d4ca,#c9c3b7) !important; }
-    [data-theme="light"] #about-img > img { opacity:.4 !important; filter:none !important; }
-    [data-theme="light"] .about-shade { background:linear-gradient(to top,rgba(227,223,214,.95) 0%,transparent 55%) !important; }
-    [data-theme="light"] .about-caption { color:rgba(0,0,0,.66) !important; }
-    [data-theme="light"] .img-curtain-l,
-    [data-theme="light"] .img-curtain-r { background:var(--bg-alt) !important; }
-
-    /* ── contact form messages ── */
-    [data-theme="light"] [id^="cf-err-"],
-    [data-theme="light"] #form-error { color:#c62828 !important; }
-    [data-theme="light"] #form-success { color:var(--blue) !important; }
-
-    /* ── service modal, loader, logos ── */
-    [data-theme="light"] .svc-modal-backdrop { background:rgba(30,28,24,.4); }
-    [data-theme="light"] .svc-modal-panel { box-shadow:0 30px 80px rgba(0,0,0,.18); }
-    [data-theme="light"] #loader > div:nth-child(2) { background:var(--border-md) !important; }
-    [data-theme="light"] #ld-num { color:var(--muted-1) !important; }
-    html:not([data-theme="light"]) .logo-l, [data-theme="light"] .logo-d { display:none !important; }
-    [data-theme="light"] .logo-l { filter:none !important; }
-  </style>
+  <link rel="stylesheet" href="site.css?v=1" />
 </head>
 <body>
 
@@ -895,12 +415,12 @@
   <a href="#hero"      class="mob-link js-close-mob">Home</a>
   <a href="#about"     class="mob-link js-close-mob">About</a>
   <div>
-    <a href="#portfolio" class="mob-link js-close-mob">Portfolio</a>
+    <a href="portfolio" class="mob-link">Portfolio</a>
     <div class="mob-sub">
-      <a href="#portfolio" class="js-close-mob">Graphics</a>
-      <a href="#portfolio" class="js-close-mob">Websites</a>
-      <a href="#portfolio" class="js-close-mob">Mobile Apps</a>
-      <a href="#portfolio" class="js-close-mob">Tech Support</a>
+      <a href="portfolio?cat=graphics">Graphics</a>
+      <a href="portfolio?cat=websites">Websites</a>
+      <a href="portfolio?cat=mobile">Mobile Apps</a>
+      <a href="portfolio?cat=techsupport">Tech Support</a>
     </div>
   </div>
   <a href="#gallery"   class="mob-link js-close-mob">Gallery</a>
@@ -941,15 +461,15 @@
     <a href="#hero"      class="hover:text-white transition-colors">Home</a>
     <a href="#about"     class="hover:text-white transition-colors">About</a>
     <div class="dd-wrap">
-      <a href="#portfolio" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <a href="portfolio" class="hover:text-white transition-colors flex items-center gap-1.5">
         Portfolio
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </a>
       <div class="dd-menu">
-        <a href="#portfolio"><span class="dd-dot"></span>Graphics</a>
-        <a href="#portfolio"><span class="dd-dot"></span>Websites</a>
-        <a href="#portfolio"><span class="dd-dot"></span>Mobile Apps</a>
-        <a href="#portfolio"><span class="dd-dot"></span>Tech Support</a>
+        <a href="portfolio?cat=graphics"><span class="dd-dot"></span>Graphics</a>
+        <a href="portfolio?cat=websites"><span class="dd-dot"></span>Websites</a>
+        <a href="portfolio?cat=mobile"><span class="dd-dot"></span>Mobile Apps</a>
+        <a href="portfolio?cat=techsupport"><span class="dd-dot"></span>Tech Support</a>
       </div>
     </div>
     <a href="#gallery"   class="hover:text-white transition-colors">Gallery</a>
@@ -957,7 +477,7 @@
   </div>
 
   <div class="flex items-center gap-3">
-    <a href="#contact" class="hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
+    <a href="#contact" class="nav-cta hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
       Get in touch
     </a>
     <!-- theme toggle -->
@@ -1542,7 +1062,7 @@
         <span class="idx r-left block mb-2">004 · SELECTED WORK</span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight r-up">Recent Projects</h2>
       </div>
-      <a href="#portfolio" class="text-xs font-bold tracking-widest uppercase text-white/35 hover:text-white transition-colors flex items-center gap-2 r-right">
+      <a href="portfolio" class="text-xs font-bold tracking-widest uppercase text-white/35 hover:text-white transition-colors flex items-center gap-2 r-right">
         View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -1752,165 +1272,6 @@
   </div>
 </section>
 
-<!-- ════════════ PORTFOLIO ════════════ -->
-<section id="portfolio" class="px-5 sm:px-8 md:px-12 py-16 md:py-28" style="border-top:1px solid rgba(255,255,255,.07);">
-  <div class="max-w-6xl mx-auto">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 md:mb-14">
-      <div>
-        <span class="idx r-left block mb-2">009 · PORTFOLIO</span>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight r-up">What we create</h2>
-      </div>
-      <div class="flex flex-wrap gap-2 r-right" id="ftabs">
-        <button type="button" class="ftab on" data-f="all">All</button>
-        <button type="button" class="ftab" data-f="graphics">Graphics</button>
-        <button type="button" class="ftab" data-f="websites">Websites</button>
-        <button type="button" class="ftab" data-f="mobile">Mobile Apps</button>
-        <button type="button" class="ftab" data-f="techsupport">Tech Support</button>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4" id="port-grid">
-
-      <!-- row 1 - latest projects first -->
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://alhajunhajjandumrah.com/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/alhajun.jpeg" alt="Al Hajun Hajj &amp; Umrah" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Al Hajun Hajj</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://www.covercloudlimited.com/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/covercloud.jpeg" alt="Cover Cloud Limited" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Web App</span><p class="text-white font-bold text-xs mt-1">Cover Cloud</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://clickandgoauto.com/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/click-and-go.jpeg" alt="Click and Go" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Web App</span><p class="text-white font-bold text-xs mt-1">Click and Go</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://qiblahomesltd.com/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/qibla%20homes.jpg" alt="Qibla Homes" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Qibla Homes</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="graphics">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#fff;">
-          <div class="inner w-full h-full">
-            <img src="images/projects/logo.png" alt="Logo Design" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:12%;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Graphics</span><p class="text-white font-bold text-xs mt-1">Logo Design</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://ansarislamic.org/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/ansari%20ngo.jpg" alt="Ansar Islamic" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Ansar Islamic</p></div>
-        </div>
-      </div>
-
-      <!-- row 2 -->
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://eastafricapackaginghub.co.ke/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/EastAfica%20packaging%20.jpg" alt="East Africa Packaging Hub" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">EA Packaging Hub</p></div>
-        </div>
-      </div>
-
-      <div class="pi r-up" data-cat="techsupport">
-        <div class="zoom-wrap ph-tile" style="aspect-ratio:1/1;background:linear-gradient(135deg,#0a0d16,#101828);border-radius:3px;position:relative;">
-          <div class="inner w-full h-full flex items-center justify-center" style="filter:grayscale(25%);">
-            <img src="images/favicon.png" alt="" loading="lazy" decoding="async" style="height:40px;opacity:.13;filter:saturate(.3);" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Tech Support</span><p class="text-white font-bold text-xs mt-1">Event Brochure</p></div>
-        </div>
-      </div>
-
-      <!-- row 3 -->
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://skygarden.london/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/skygarden.jpg" alt="Sky Garden London" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Sky Garden London</p></div>
-        </div>
-      </div>
-
-
-      <div class="pi r-up" data-cat="websites">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;" data-href="https://starnabula.co.ke/">
-          <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
-            <img src="images/projects/starnabula.jpg" alt="StarNabula" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">StarNabula</p></div>
-        </div>
-      </div>
-
-      <!-- row 4 -->
-
-      <div class="pi r-up" data-cat="mobile">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;">
-          <div class="inner w-full h-full"><img src="images/projects/mat%20kenya.jpg" alt="Mat Kenya" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;" /></div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Mobile App</span><p class="text-white font-bold text-xs mt-1">Mat Kenya</p></div>
-        </div>
-      </div>
-
-
-      <div class="pi r-up" data-cat="techsupport">
-        <div class="zoom-wrap ph-tile" style="aspect-ratio:1/1;background:linear-gradient(135deg,#100d08,#201a10);border-radius:3px;position:relative;">
-          <div class="inner w-full h-full flex items-center justify-center" style="filter:grayscale(25%);">
-            <img src="images/favicon.png" alt="" loading="lazy" decoding="async" style="height:40px;opacity:.13;filter:saturate(.3);" />
-          </div>
-          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
-          <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Tech Support</span><p class="text-white font-bold text-xs mt-1">Packaging Design</p></div>
-        </div>
-      </div>
-
-      <!-- row 5 -->
-
-
-    </div>
-
-    <!-- load more -->
-    <div class="flex justify-center mt-10" id="port-more-wrap">
-      <button id="port-more-btn" type="button" class="mag port-more-btn-el" style="border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.7);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:12px 36px;border-radius:2px;cursor:pointer;transition:border-color .25s,color .25s;">
-        Load more
-      </button>
-    </div>
-  </div>
-</section>
-
 <!-- ════════════ GALLERY ════════════ -->
 <section id="gallery" class="px-5 sm:px-8 md:px-12 py-16 md:py-28" style="background:#060608;">
   <div class="max-w-6xl mx-auto">
@@ -2078,7 +1439,7 @@
       <div class="flex flex-wrap gap-6 text-xs font-bold tracking-widest uppercase" style="color:rgba(255,255,255,.3);">
         <a href="#hero"      class="hover:text-white transition-colors">Home</a>
         <a href="#about"     class="hover:text-white transition-colors">About</a>
-        <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+        <a href="portfolio" class="hover:text-white transition-colors">Portfolio</a>
         <a href="#gallery"   class="hover:text-white transition-colors">Gallery</a>
         <a href="#contact"   class="hover:text-white transition-colors">Contacts</a>
       </div>
@@ -2162,6 +1523,7 @@
   }
 })();
 </script>
-<script src="main.js?v=10" defer></script>
+<script src="common.js?v=1" defer></script>
+<script src="main.js?v=11" defer></script>
 </body>
 </html>

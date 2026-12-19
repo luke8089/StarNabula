@@ -25,7 +25,8 @@ The company's old domain, starnabula.tech, is no longer used and now redirects t
 
 ## Pages
 
-- [Home](https://starnabula.co.ke/): services, about, portfolio, gallery and contact details
+- [Home](https://starnabula.co.ke/): services, about, selected work, gallery and contact details
+- [Portfolio](https://starnabula.co.ke/portfolio): all projects (websites, web apps, mobile apps, graphics and tech support), filterable by category
 - [Privacy Policy](https://starnabula.co.ke/privacy-policy): how personal data is handled under the Kenya Data Protection Act 2019
 - [Terms & Conditions](https://starnabula.co.ke/terms): terms for using the website and engaging StarNabula's services
 - [Cookie Policy](https://starnabula.co.ke/cookie-policy): how the website uses cookies
