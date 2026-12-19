@@ -72,7 +72,7 @@
   <meta property="og:locale" content="en_KE" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:email" content="starnabula18@gmail.com" />
-  <meta property="og:street-address" content="Westlands " />
+  <meta property="og:street-address" content="Redhill Road, Westlands" />
   <meta property="og:locality" content="Nairobi" />
   <meta property="og:region" content="Nairobi County" />
   <meta property="og:country-name" content="Kenya" />
@@ -166,10 +166,9 @@
         "foundingLocation": { "@type": "Place", "name": "Nairobi, Kenya" },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "EENS Business Park, Mombasa Road",
+          "streetAddress": "Redhill Road, Westlands",
           "addressLocality": "Nairobi",
           "addressRegion": "Nairobi County",
-          "postalCode": "00100",
           "addressCountry": "KE"
         },
         "contactPoint": [
@@ -270,18 +269,12 @@
         "paymentAccepted": "Cash, Credit Card, Bank Transfer, M-Pesa, PayPal",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "EENS Business Park, Mombasa Road",
+          "streetAddress": "Redhill Road, Westlands",
           "addressLocality": "Nairobi",
           "addressRegion": "Nairobi County",
-          "postalCode": "00100",
           "addressCountry": "KE"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -1.3192,
-          "longitude": 36.8264
-        },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=EENS+Business+Park,+Mombasa+Road,+Nairobi,+Kenya",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Redhill+Road,+Westlands,+Nairobi,+Kenya",
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -305,11 +298,6 @@
           { "@type": "Country", "name": "United States" },
           "Worldwide"
         ],
-        "serviceArea": {
-          "@type": "GeoCircle",
-          "geoMidpoint": { "@type": "GeoCoordinates", "latitude": -1.3192, "longitude": 36.8264 },
-          "geoRadius": "50000"
-        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "StarNabula Technology Services",
@@ -776,8 +764,13 @@
        styles at load (the image cards) and attribute matches then fail.
     ══════════════════════════════════════════ */
 
-    /* nav: solid frosted bar once the page scrolls (class set in main.js) */
+    /* nav: solid frosted bar once the page scrolls (class set in main.js); dark version is above */
     #main-nav { transition:background-color .3s ease, box-shadow .3s ease; }
+    #main-nav.is-scrolled {
+      background:rgba(8,8,9,.82);
+      -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
+      box-shadow:0 1px 0 var(--border-md);
+    }
     [data-theme="light"] #main-nav.is-scrolled {
       background:rgba(245,244,240,.88);
       -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
@@ -1999,7 +1992,7 @@
           </a>
           <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 text-sm hover:text-white transition-colors" style="color:rgba(255,255,255,.45);">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>StarNabulaTechnologies<br/>Westlands, Redhill Rd<br/>Nairobi, Kenya</span>
+            <span>StarNabula Technologies<br/>Westlands, Redhill Road<br/>Nairobi, Kenya</span>
           </a>
         </div>
       </div>
