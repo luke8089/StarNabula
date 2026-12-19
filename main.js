@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
       localStorage.setItem('snb-theme', 'light');
     }
     /* keep the mobile browser toolbar in step with the page */
-    const bar = html.getAttribute('data-theme') === 'light' ? '#f5f4f0' : '#080809';
+    const bar = html.getAttribute('data-theme') === 'light' ? '#ebe8e1' : '#080809';
     document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = bar; });
   });
 })();
