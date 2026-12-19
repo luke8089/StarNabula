@@ -489,3 +489,15 @@ html:not([data-theme="light"]) .logo-l, [data-theme="light"] .logo-d { display:n
 @media(max-width:639px) { .port-bar #ftabs { width:100%; } }
 [data-theme="light"] .btn-outline { border-color:rgba(0,0,0,.3) !important; color:var(--fg) !important; }
 [data-theme="light"] .btn-outline:hover { background:var(--fg) !important; color:var(--bg) !important; border-color:var(--fg) !important; }
+
+/* portfolio heading: CREATE drawn as an outline, like NABULA on the homepage */
+.port-title { font-size:clamp(2.6rem,15vw,9rem); }
+#pt2 { display:flex; align-items:flex-start; }
+.pt-svg { display:block; height:1em; width:auto; margin-block:-.06em; overflow:visible; }
+.pt-svg text { font-family:'Inter',sans-serif; font-size:100px; font-weight:900; letter-spacing:-1px; fill:none; stroke:var(--blue); stroke-width:clamp(1px,.18vw,1.5px); vector-effect:non-scaling-stroke; }
+#pt-e { display:inline-block; transform-origin:50% 0%; will-change:transform; cursor:pointer; margin-left:-.04em; }
+#pt-dot { margin-left:-.09em; }
+#pt-dot text { fill:var(--blue); stroke:none; }
+/* hidden until portfolio.js starts the entrance (html.js is set in the head) */
+.js #portfolio-intro, .js .port-bar { opacity:0; }
+@media (prefers-reduced-motion:reduce) { .js #portfolio-intro, .js .port-bar { opacity:1; } }

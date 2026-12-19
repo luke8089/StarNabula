@@ -173,13 +173,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="stylesheet" href="output.css?v=3" />
-  <link rel="stylesheet" href="site.css?v=1" />
+  <link rel="stylesheet" href="site.css?v=2" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   <!-- apply saved theme before paint to prevent flash -->
-  <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='#ebe8e1';});}})()</script>
+  <script>document.documentElement.classList.add('js');(function(){var t=localStorage.getItem('snb-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='#ebe8e1';});}})()</script>
 </head>
 <body>
 
@@ -227,7 +227,7 @@
 </div>
 
 <!-- ════════════ NAV ════════════ -->
-<nav id="main-nav" role="navigation" aria-label="Main navigation" style="position:fixed;top:0;left:0;right:0;z-index:100;" class="px-5 sm:px-8 md:px-12 py-5 flex items-center justify-between">
+<nav id="main-nav" role="navigation" aria-label="Main navigation" style="position:fixed;top:0;left:0;right:0;z-index:100;opacity:0;" class="px-5 sm:px-8 md:px-12 py-5 flex items-center justify-between">
   <a href="./" style="flex-shrink:0;">
     <img class="logo-d" src="images/logo.png" alt="StarNabula" decoding="async" style="height:32px;width:auto;" />
     <img class="logo-l" src="images/logo-dark.png" alt="StarNabula" decoding="async" style="height:32px;width:auto;" />
@@ -278,21 +278,28 @@
 <!-- ════════════ PAGE INTRO ════════════ -->
 <section id="portfolio-intro" class="px-5 sm:px-8 md:px-12 pt-32 md:pt-44 pb-10 md:pb-16">
   <div class="max-w-6xl mx-auto">
-    <nav aria-label="Breadcrumb" class="idx r-up mb-8">
+    <nav aria-label="Breadcrumb" class="idx mb-8">
       <a href="./" class="hover:text-white transition-colors">Home</a>
       <span aria-hidden="true" class="px-2">/</span>
       <span aria-current="page">Portfolio</span>
     </nav>
-    <h1 class="cta-title uppercase r-up">
-      What we<br />
-      <span style="color:transparent;-webkit-text-stroke:clamp(1px,.18vw,1.5px) var(--blue);">create.</span>
+    <!-- Same entrance as the homepage hero: line one slides up, then
+         CREATE is drawn letter by letter and the last E swings -->
+    <h1 class="cta-title uppercase port-title">
+      <div class="overflow-hidden"><span class="block" id="pt1">What we</span></div>
+      <span class="block" id="pt2">
+        <span class="sr-only-text">create.</span>
+        <svg class="pt-svg" id="pt-word" viewBox="0 0 302 100" aria-hidden="true"><text x="0" y="86.4"><tspan>C</tspan><tspan>R</tspan><tspan>E</tspan><tspan>A</tspan><tspan>T</tspan></text></svg>
+        <span id="pt-e"><svg class="pt-svg" viewBox="0 0 62 100" aria-hidden="true"><text x="0" y="86.4">E</text></svg></span>
+        <svg class="pt-svg" id="pt-dot" viewBox="0 0 26 100" aria-hidden="true"><text x="0" y="86.4">.</text></svg>
+      </span>
     </h1>
     <div class="grid md:grid-cols-12 gap-8 md:gap-14 mt-8 md:mt-12 items-end">
-      <p class="md:col-span-7 text-white/45 text-sm md:text-base leading-relaxed r-up">
+      <p id="pt-lead" class="md:col-span-7 text-white/45 text-sm md:text-base leading-relaxed">
         Websites, web apps, mobile apps, brand graphics and IT support for businesses and institutions
         in Kenya and beyond. Choose a category to filter, or open a project to visit the live site.
       </p>
-      <div class="md:col-span-5 flex md:justify-end gap-8 sm:gap-10 r-up">
+      <div class="md:col-span-5 flex md:justify-end gap-8 sm:gap-10">
         <div><p class="port-stat" data-stat="all">0</p><p class="idx mt-1">Projects</p></div>
         <div><p class="port-stat" data-stat="websites">0</p><p class="idx mt-1">Websites</p></div>
         <div><p class="port-stat">2020</p><p class="idx mt-1">Since</p></div>
@@ -506,6 +513,6 @@
 </footer>
 
 <script src="common.js?v=1" defer></script>
-<script src="portfolio.js?v=2" defer></script>
+<script src="portfolio.js?v=3" defer></script>
 </body>
 </html>

@@ -1,6 +1,13 @@
 /* StarNabula portfolio page: category filter (shareable as portfolio?cat=websites),
    project counts, and the same reveal animations as the homepage.
    Shared nav, theme, cursor and card clicks come from common.js. */
+/* if GSAP failed to load, show the page without animation */
+if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+  document.documentElement.classList.remove('js');
+  const nav = document.getElementById('main-nav');
+  if (nav) nav.style.opacity = '1';
+  throw new Error('GSAP not loaded');
+}
 gsap.registerPlugin(ScrollTrigger);
 
 (function () {
@@ -83,9 +90,112 @@ gsap.registerPlugin(ScrollTrigger);
   /* reading progress bar */
   gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { scrub: .3, start: 'top top', end: 'bottom bottom' } });
 
+  /* ── ENTRANCE: the same sequence as the homepage hero ──
+     nav flows in, "What we" slides up, CREATE is traced letter by letter,
+     the last E swings like the homepage A, then labels and text follow */
+  const intro  = document.getElementById('portfolio-intro');
+  const bar    = section.querySelector('.port-bar');
+  const swingE = document.getElementById('pt-e');
+  const svgs   = [...document.querySelectorAll('#portfolio-intro .pt-svg')];
+
+  /* size each SVG to its text once Inter has loaded (it loads async) */
+  function fitWords() {
+    svgs.forEach(svg => {
+      const bb = svg.querySelector('text').getBBox();
+      if (bb.width) svg.setAttribute('viewBox', `${bb.x.toFixed(2)} 0 ${bb.width.toFixed(2)} 100`);
+    });
+  }
+  function interReady() {
+    const sheetIn = () => [...document.styleSheets].some(s => (s.href || '').includes('fonts.googleapis'));
+    const waitSheet = new Promise(res => {
+      if (sheetIn()) return res();
+      const iv = setInterval(() => { if (sheetIn()) { clearInterval(iv); res(); } }, 40);
+    });
+    const loaded = waitSheet.then(() => document.fonts.load('900 100px Inter'));
+    return Promise.race([loaded, new Promise(res => setTimeout(res, 1000))]);
+  }
+  document.fonts && document.fonts.addEventListener('loadingdone', fitWords);
+
+  function navIn() {
+    const navLogo    = document.querySelector('#main-nav > a');
+    const navLinks   = document.querySelectorAll('#main-nav .hidden.md\\:flex > *');
+    const navActions = document.querySelector('#main-nav > div');
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .to('#main-nav',    { opacity: 1, duration: .01 })
+      .fromTo(navLogo,    { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: .65 }, 0)
+      .fromTo(navLinks,   { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .55, stagger: .07 }, .1)
+      .fromTo(navActions, { opacity: 0, x: 18 },  { opacity: 1, x: 0, duration: .65 }, .1);
+  }
+
+  /* pen speed matches the homepage (path units per second); lengths are the
+     approximate outline length of each Inter Black letter at 100 units */
+  const LETTER_LEN = { C: 360, R: 430, E: 420, A: 400, T: 300 };
+  function drawLetters() {
+    const letters = [...document.querySelectorAll('#pt-word tspan, #pt-e text')];
+    const tl = gsap.timeline({ onComplete() { gsap.set(letters, { clearProps: 'strokeDasharray,strokeDashoffset' }); } });
+    letters.forEach(el => {
+      const scale = el.ownerSVGElement.getBoundingClientRect().height / 100;
+      const len   = LETTER_LEN[el.textContent.trim()] || 400;
+      /* browsers differ on whether text dashes are in screen px or SVG units:
+         size the dash to cover the letter either way */
+      const dash  = len * Math.max(scale, 1) * 1.2 + 2;
+      gsap.set(el, { strokeDasharray: dash + ' ' + (dash + 2), strokeDashoffset: dash + 1 });
+      tl.to(el, { strokeDashoffset: 0, duration: len / 1100, ease: 'none' });
+    });
+    return tl;
+  }
+
+  function idleE() {
+    gsap.killTweensOf(swingE);
+    gsap.timeline()
+      .to(swingE, { rotation: -1.5, duration: 1.8, ease: 'sine.inOut' })
+      .to(swingE, { rotation:  1.5, duration: 2.4, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  }
+  let swinging = false;
+  function swing() {
+    swinging = true;
+    gsap.killTweensOf(swingE);
+    gsap.timeline({ defaults: { ease: 'sine.inOut' }, onComplete() { swinging = false; idleE(); } })
+      .to(swingE, { rotation:  24, duration: 0.42, ease: 'power2.out' })
+      .to(swingE, { rotation: -17, duration: 1.05 })
+      .to(swingE, { rotation:  13, duration: 1.05 })
+      .to(swingE, { rotation:  -9, duration: 1.1  })
+      .to(swingE, { rotation:   6, duration: 1.15 })
+      .to(swingE, { rotation:  -4, duration: 1.2  })
+      .to(swingE, { rotation:   2, duration: 1.3  })
+      .to(swingE, { rotation:  -1, duration: 1.5  })
+      .to(swingE, { rotation:   0, duration: 1.8, ease: 'power1.out' });
+  }
+  if (swingE) swingE.addEventListener('click', () => { if (!swinging) swing(); });
+
+  function countUp() {
+    document.querySelectorAll('.port-stat[data-stat]').forEach(el => {
+      const n = { v: 0 }, end = +el.textContent;
+      gsap.to(n, { v: end, duration: 1.4, ease: 'power2.out', onUpdate() { el.textContent = Math.round(n.v); } });
+    });
+  }
+
+  if (reduceMotion) gsap.set('#main-nav', { opacity: 1 }); else navIn();
+  interReady().then(() => {
+    fitWords();
+    if (reduceMotion) { gsap.set([intro, bar], { opacity: 1 }); return; }
+    gsap.set(swingE, { rotation: 0 });
+    gsap.timeline({ defaults: { ease: 'power4.out' } })
+      .set([intro, bar], { opacity: 1 })
+      .fromTo('#pt1', { y: '110%' }, { y: '0%', duration: 1.1, ease: 'power3.out' })
+      .add('draw', '-=.7')
+      .add(drawLetters(), 'draw')
+      .add(swing, '>+0.05')
+      .fromTo('#pt-dot', { scale: 0, transformOrigin: '50% 86%' }, { scale: 1, duration: .55, ease: 'back.out(3)' }, '<')
+      .fromTo('#portfolio-intro .idx, #portfolio-intro .port-stat', { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .08, duration: .8 }, 'draw+=0.75')
+      .add(countUp, 'draw+=0.9')
+      .fromTo('#pt-lead', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'power2.inOut', clearProps: 'clipPath' }, 'draw+=1.25')
+      .fromTo('.port-bar .ftab, #port-count', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .55, stagger: .06, ease: 'power3.out', clearProps: 'transform' }, 'draw+=1.4');
+  });
+
   if (reduceMotion) return;
 
-  /* intro and call-to-action reveals */
+  /* call-to-action reveals */
   gsap.utils.toArray('.r-up').forEach(el => gsap.fromTo(el,
     { opacity: 0, y: 36 },
     { opacity: 1, y: 0, duration: .85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } }));
