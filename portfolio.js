@@ -65,7 +65,8 @@ gsap.registerPlugin(ScrollTrigger);
   document.querySelectorAll('a[href^="portfolio"]').forEach(a => {
     a.addEventListener('click', e => {
       const url = new URL(a.href, location.href);
-      if (url.pathname !== location.pathname) return;
+      const page = p => p.replace(/\.html$/, '');   // portfolio and portfolio.html are the same page
+      if (page(url.pathname) !== page(location.pathname)) return;
       e.preventDefault();
       if (typeof closeMob === 'function') closeMob();
       const f = show(url.searchParams.get('cat') || 'all', true);
