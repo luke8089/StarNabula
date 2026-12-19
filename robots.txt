@@ -6,3 +6,6 @@ Host: starnabula.co.ke
 
 # Sitemaps
 Sitemap: https://starnabula.co.ke/sitemap.xml
+
+# Summary of the site for AI assistants and LLMs
+# https://starnabula.co.ke/llms.txt
