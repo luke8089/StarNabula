@@ -405,7 +405,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   <!-- apply saved theme before paint to prevent flash -->
-  <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
+  <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='#f5f4f0';});}})()</script>
   <style>
     /* ── THEME VARIABLES ── */
     :root {
@@ -417,15 +417,21 @@
       --cursor-dot:#fff; --cursor-ring:rgba(255,255,255,.35);
       --svc-stroke:rgba(255,255,255,.1); --svc-stroke-h:rgba(255,255,255,.35);
       --proc-gap:rgba(255,255,255,.07);
+      --field-border:rgba(255,255,255,.13); --field-error:rgba(248,113,113,.8); --counter:rgba(255,255,255,.22);
+      color-scheme:dark;
     }
     [data-theme="light"] {
-      --bg:#f5f4f0; --bg-alt:#ece9e2; --bg-dd:#e4e0d8; --card-img-bg:#d8d4cc;
+      /* every text shade below is at least 4.5:1 on both page backgrounds */
+      --blue:#1f5fd6;
+      --bg:#f5f4f0; --bg-alt:#ece9e2; --bg-dd:#faf9f6; --card-img-bg:#dedad2;
       --fg:#111110;
-      --border:rgba(0,0,0,.07); --border-md:rgba(0,0,0,.1); --border-lg:rgba(0,0,0,.14);
-      --muted-1:rgba(0,0,0,.38); --muted-2:rgba(0,0,0,.45); --muted-3:rgba(0,0,0,.5); --muted-4:rgba(0,0,0,.55); --muted-6:rgba(0,0,0,.72);
-      --cursor-dot:#111110; --cursor-ring:rgba(0,0,0,.25);
-      --svc-stroke:rgba(0,0,0,.09); --svc-stroke-h:rgba(0,0,0,.28);
-      --proc-gap:rgba(0,0,0,.07);
+      --border:rgba(0,0,0,.09); --border-md:rgba(0,0,0,.14); --border-lg:rgba(0,0,0,.2);
+      --muted-1:rgba(0,0,0,.56); --muted-2:rgba(0,0,0,.58); --muted-3:rgba(0,0,0,.6); --muted-4:rgba(0,0,0,.64); --muted-6:rgba(0,0,0,.76);
+      --cursor-dot:#111110; --cursor-ring:rgba(0,0,0,.3);
+      --svc-stroke:rgba(0,0,0,.12); --svc-stroke-h:rgba(0,0,0,.4);
+      --proc-gap:rgba(0,0,0,.09);
+      --field-border:rgba(0,0,0,.22); --field-error:#c62828; --counter:rgba(0,0,0,.56);
+      color-scheme:light;
     }
 
     *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
@@ -656,11 +662,6 @@
       position:absolute; inset:0;
       background:radial-gradient(ellipse at 30% 40%,transparent 0%,rgba(6,6,8,.50) 75%);
     }
-    /* light theme flips hero text dark, so the wash has to go light too */
-    [data-theme="light"] #hero-bg { opacity:.6; filter:saturate(.75) blur(1px); }
-    /* no white wash in light mode - let the footage show as-is */
-    [data-theme="light"] .hero-vid-tint,
-    [data-theme="light"] .hero-vid-vignette { background:none; }
 
     /* on phones the star crowds the panel - drop it and let the
        footage carry the background instead */
@@ -769,106 +770,113 @@
     }
 
     /* ══════════════════════════════════════════
-       LIGHT MODE OVERRIDES
+       LIGHT MODE
+       Warm off-white pages and near-black text. Rules key on classes and
+       ids, not inline style text, because main.js rewrites some inline
+       styles at load (the image cards) and attribute matches then fail.
     ══════════════════════════════════════════ */
 
-    /* Tailwind white-text utilities → dark in light mode */
-    [data-theme="light"] .text-white { color:var(--fg) !important; }
-    [data-theme="light"] .text-white\/75 { color:rgba(0,0,0,.75) !important; }
-    [data-theme="light"] .text-white\/65 { color:rgba(0,0,0,.7) !important; }
-    [data-theme="light"] .text-white\/50 { color:rgba(0,0,0,.6) !important; }
-    [data-theme="light"] .text-white\/45 { color:rgba(0,0,0,.55) !important; }
-    [data-theme="light"] .text-white\/40 { color:rgba(0,0,0,.5) !important; }
-    [data-theme="light"] .text-white\/38 { color:rgba(0,0,0,.48) !important; }
-    [data-theme="light"] .text-white\/35 { color:rgba(0,0,0,.45) !important; }
-    [data-theme="light"] .text-white\/28 { color:rgba(0,0,0,.38) !important; }
-    [data-theme="light"] .hover\:text-white:hover { color:var(--fg) !important; }
-    /* Preserve hero-visual white text (panel stays intentionally dark) */
-    [data-theme="light"] #hero-visual .text-white,
-    [data-theme="light"] #hero-visual [class*="text-white\/"] { color:inherit !important; }
+    /* nav: solid frosted bar once the page scrolls (class set in main.js) */
+    #main-nav { transition:background-color .3s ease, box-shadow .3s ease; }
+    [data-theme="light"] #main-nav.is-scrolled {
+      background:rgba(245,244,240,.88);
+      -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
+      box-shadow:0 1px 0 var(--border-md);
+    }
+    [data-theme="light"] .dd-menu { box-shadow:0 14px 36px rgba(0,0,0,.1); }
+    [data-theme="light"] .mob-link { color:rgba(0,0,0,.78); }
+    [data-theme="light"] .mob-link:hover { color:var(--fg); }
 
-    /* Inline background overrides */
+    /* text: Tailwind white utilities and inline white text → readable greys */
+    [data-theme="light"] .text-white { color:var(--fg) !important; }
+    [data-theme="light"] .text-white\/75 { color:rgba(0,0,0,.8) !important; }
+    [data-theme="light"] .text-white\/65 { color:rgba(0,0,0,.74) !important; }
+    [data-theme="light"] .text-white\/50,
+    [data-theme="light"] .text-white\/45,
+    [data-theme="light"] .text-white\/40,
+    [data-theme="light"] .text-white\/38,
+    [data-theme="light"] .text-white\/35,
+    [data-theme="light"] .text-white\/28 { color:rgba(0,0,0,.66) !important; }
+    [data-theme="light"] .hover\:text-white:hover { color:var(--fg) !important; }
+    [data-theme="light"] [style*="color:rgba(255,255,255,"] { color:rgba(0,0,0,.66) !important; }
+    [data-theme="light"] [style*="color:#fff"] { color:var(--fg) !important; }
+
+    /* section backgrounds and rules */
     [data-theme="light"] [style*="background:#080809"] { background:var(--bg) !important; }
     [data-theme="light"] [style*="background:#060608"] { background:var(--bg-alt) !important; }
-    [data-theme="light"] [style*="background:#0d0d10"] { background:var(--card-img-bg) !important; }
-    [data-theme="light"] [style*="background:#0d0d11"] { background:var(--bg-dd) !important; }
-    /* hero-visual children keep their dark atmospherics */
-    [data-theme="light"] #hero-visual [style*="background:"] { background:revert !important; }
-    /* manifesto card explicit override */
-    [data-theme="light"] #manifesto-card { background:var(--bg) !important; box-shadow:0 -28px 72px rgba(0,0,0,.06) !important; }
-
-    /* Inline text color overrides - all structural sections excluding hero-visual */
-    [data-theme="light"] #main-nav [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #manifesto-card [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #services [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #work [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #process [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #about [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #portfolio [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #gallery [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #contact [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #stats [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] #ticker-2 [style*="color:rgba(255,255,255,"],
-    [data-theme="light"] footer [style*="color:rgba(255,255,255,"] { color:var(--muted-4) !important; }
-    /* Stats & hero section inline colors */
-    [data-theme="light"] #hero [style*="color:rgba(255,255,255,"] { color:var(--muted-4) !important; }
-    [data-theme="light"] [style*="color:rgba(255,255,255,.07)"],
-    [data-theme="light"] [style*="border-top:1px solid rgba(255,255,255,.07)"],
-    [data-theme="light"] [style*="border-top:1px solid rgba(255,255,255,.06)"] { border-color:var(--border) !important; }
-
-    /* Inline border-color overrides (site-wide) */
+    [data-theme="light"] #manifesto-card { background:var(--bg) !important; box-shadow:0 -24px 60px rgba(0,0,0,.08) !important; }
+    [data-theme="light"] [style*="border-top:1px solid rgba(255,255,255,"],
+    [data-theme="light"] [style*="border-bottom:1px solid rgba(255,255,255,"],
     [data-theme="light"] [style*="border-color:rgba(255,255,255,"] { border-color:var(--border) !important; }
-    [data-theme="light"] [style*="border:1px solid rgba(255,255,255,"] { border-color:var(--border-md) !important; }
+    [data-theme="light"] [style*="border:1px solid rgba(255,255,255,"] { border-color:var(--border-lg) !important; }
 
-    /* Form inputs */
-    [data-theme="light"] #contact-form input,
-    [data-theme="light"] #contact-form textarea { color:var(--fg) !important; border-color:var(--border-md) !important; }
+    /* buttons */
+    [data-theme="light"] #main-nav a[href="#contact"] { border-color:rgba(0,0,0,.28) !important; }
+    [data-theme="light"] #main-nav a[href="#contact"]:hover,
+    [data-theme="light"] #form-btn:hover { background:var(--fg) !important; color:var(--bg) !important; border-color:var(--fg) !important; }
+    [data-theme="light"] #form-btn { border-color:rgba(0,0,0,.3) !important; color:var(--fg) !important; }
+    [data-theme="light"] #port-more-btn { border-color:rgba(0,0,0,.28) !important; color:rgba(0,0,0,.76) !important; }
 
-    /* Nav CTA button */
-    [data-theme="light"] #main-nav a[href="#contact"] { border-color:rgba(0,0,0,.18) !important; }
-    [data-theme="light"] #main-nav a[href="#contact"]:hover { background:var(--fg) !important; color:var(--bg) !important; }
-
-    /* Form submit & port more buttons */
-    [data-theme="light"] #form-btn { border-color:rgba(0,0,0,.2) !important; color:var(--fg) !important; }
-    [data-theme="light"] #form-btn:hover { background:var(--fg) !important; color:var(--bg) !important; }
-    [data-theme="light"] #port-more-btn { border-color:rgba(0,0,0,.18) !important; color:rgba(0,0,0,.7) !important; }
-
-    /* About-img split curtains */
-    [data-theme="light"] .img-curtain-l,
-    [data-theme="light"] .img-curtain-r { background:var(--bg-alt) !important; }
-    [data-theme="light"] #about-img { background:linear-gradient(135deg,#d5d2ca,#c5c1b8) !important; }
-
-    /* Scroll hint (hero) */
-    [data-theme="light"] #scroll-hint [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.1) !important; }
-    [data-theme="light"] #scroll-hint [style*="background:#fff"] { background:rgba(0,0,0,.65) !important; }
-
-    /* Loader bar track */
-    [data-theme="light"] #loader > div:nth-child(2) { background:var(--border-md) !important; }
-    [data-theme="light"] #ld-num { color:var(--muted-1) !important; }
-
-    /* Inline white bg dividers (hero visual stats separators stay untouched) */
-
-    /* Hero section - grey background instead of cream/white */
-    [data-theme="light"] #hero { background: #c4c5c7 !important; }
-
-    /* Logos: white-text version on dark, dark-text twin on light */
-    html:not([data-theme="light"]) .logo-l, [data-theme="light"] .logo-d { display:none !important; }
-    [data-theme="light"] .logo-l { filter:none !important; }
-
-    /* Hero-visual panel is see-through in light mode (its dark layers are
-       reverted above), so its text has to go dark to stay readable */
-    [data-theme="light"] #hero-visual { color:var(--fg); }
-    [data-theme="light"] #hero-visual [style*="color:rgba(255,255,255,"] { color:var(--muted-3) !important; }
-    [data-theme="light"] #hero-visual [style*="color:#fff"] { color:var(--fg) !important; }
-    [data-theme="light"] #hv-stats [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.12) !important; }
-    [data-theme="light"] #hero-visual .view-work-btn { border-color:rgba(0,0,0,.18) !important; }
-    [data-theme="light"] #hero-visual .view-work-btn:hover { color:var(--fg) !important; border-color:rgba(0,0,0,.4) !important; }
+    /* ── hero: soft light wash over the footage so the dark type reads ── */
+    [data-theme="light"] #hero { background:var(--bg-alt) !important; }
+    [data-theme="light"] #hero-bg { opacity:.55; filter:grayscale(.3) blur(1px); }
+    [data-theme="light"] .hero-vid-tint { background:linear-gradient(140deg,rgba(245,244,240,.9) 0%,rgba(245,244,240,.74) 45%,rgba(236,233,226,.82) 100%); }
+    [data-theme="light"] .hero-vid-vignette { background:radial-gradient(ellipse at 30% 40%,transparent 0%,rgba(236,233,226,.6) 80%); }
+    [data-theme="light"] .hv-atmos,
+    [data-theme="light"] .hv-glow { display:none; }
+    [data-theme="light"] .hv-scrim { background:linear-gradient(to top,rgba(245,244,240,.94) 0%,rgba(245,244,240,.62) 32%,transparent 62%) !important; }
+    [data-theme="light"] .hv-watermark { opacity:.08 !important; }
+    /* the panel's bottom-edge fade also faded the stats row and the
+       Explore button on desktop; with no dark backing in light mode it can go
+       (the phone layout's 8px fade never reached them, so it stays) */
+    @media(min-width:768px) {
+      [data-theme="light"] #hero-visual {
+        -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 8%,black 20%);
+        mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 8%,black 20%);
+      }
+    }
+    [data-theme="light"] #hero-visual [style*="color:rgba(255,255,255,"] { color:rgba(0,0,0,.62) !important; }
+    [data-theme="light"] #hv-stats [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.16) !important; }
+    [data-theme="light"] #hero-visual .view-work-btn { color:rgba(0,0,0,.74) !important; border-color:rgba(0,0,0,.28) !important; }
+    [data-theme="light"] #hero-visual .view-work-btn:hover { color:var(--fg) !important; border-color:rgba(0,0,0,.55) !important; }
     [data-theme="light"] .cr-letter,
     [data-theme="light"] #studio-word { background:linear-gradient(165deg,#111110 0%,#005dfd 100%); -webkit-background-clip:text; background-clip:text; }
-    [data-theme="light"] .hv-watermark { opacity:.07 !important; }
-    /* the faintest panel labels stay faint (they were near-invisible on dark) */
-    [data-theme="light"] #hero-visual [style*="color:rgba(255,255,255,.18)"] { color:rgba(0,0,0,.3) !important; }
+    [data-theme="light"] #scroll-hint [style*="background:rgba(255,255,255,"] { background:rgba(0,0,0,.12) !important; }
+    [data-theme="light"] #scroll-hint [style*="background:#fff"] { background:rgba(0,0,0,.7) !important; }
+
+    /* ── image cards keep their dark fade, so their labels stay white ── */
+    [data-theme="light"] .zoom-wrap { background:var(--card-img-bg) !important; }
+    [data-theme="light"] .zoom-wrap .text-white { color:#fff !important; }
+    [data-theme="light"] .zoom-wrap .tag { color:rgba(255,255,255,.92); border-color:rgba(255,255,255,.5); }
+    [data-theme="light"] .zoom-wrap .idx { color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.55); }
+    /* logo placeholder tiles (no photo yet) */
+    [data-theme="light"] .ph-tile { background:linear-gradient(135deg,#e6e2da,#d5d0c6) !important; }
+    [data-theme="light"] .ph-tile img { opacity:.4 !important; filter:none !important; }
     [data-theme="light"] .gal-logo-tile { background:var(--card-img-bg) !important; }
+
+    /* ── process, ticker, about ── */
+    [data-theme="light"] .proc-num { color:rgba(0,93,253,.55) !important; }
+    [data-theme="light"] .tick-word { color:rgba(0,0,0,.64) !important; }
+    [data-theme="light"] .tick-word[style*="color:rgba(0,"] { color:var(--blue) !important; }
+    [data-theme="light"] #about-img { background:linear-gradient(135deg,#e2ded5,#d3cec3) !important; }
+    [data-theme="light"] #about-img > img { opacity:.4 !important; filter:none !important; }
+    [data-theme="light"] .about-shade { background:linear-gradient(to top,rgba(236,233,226,.96) 0%,transparent 55%) !important; }
+    [data-theme="light"] .about-caption { color:rgba(0,0,0,.66) !important; }
+    [data-theme="light"] .img-curtain-l,
+    [data-theme="light"] .img-curtain-r { background:var(--bg-alt) !important; }
+
+    /* ── contact form messages ── */
+    [data-theme="light"] [id^="cf-err-"],
+    [data-theme="light"] #form-error { color:#c62828 !important; }
+    [data-theme="light"] #form-success { color:var(--blue) !important; }
+
+    /* ── service modal, loader, logos ── */
+    [data-theme="light"] .svc-modal-backdrop { background:rgba(30,28,24,.4); }
+    [data-theme="light"] .svc-modal-panel { box-shadow:0 30px 80px rgba(0,0,0,.18); }
+    [data-theme="light"] #loader > div:nth-child(2) { background:var(--border-md) !important; }
+    [data-theme="light"] #ld-num { color:var(--muted-1) !important; }
+    html:not([data-theme="light"]) .logo-l, [data-theme="light"] .logo-d { display:none !important; }
+    [data-theme="light"] .logo-l { filter:none !important; }
   </style>
 </head>
 <body>
@@ -998,13 +1006,13 @@
   <div id="hero-visual">
 
     <!-- Atmospheric Background (translucent so the hero video reads through) -->
-    <div style="position:absolute;inset:0;background:linear-gradient(140deg,rgba(8,9,12,.55) 0%,rgba(9,11,16,.48) 30%,rgba(10,12,18,.44) 65%,rgba(8,8,9,.62) 100%);"></div>
+    <div class="hv-atmos" style="position:absolute;inset:0;background:linear-gradient(140deg,rgba(8,9,12,.55) 0%,rgba(9,11,16,.48) 30%,rgba(10,12,18,.44) 65%,rgba(8,8,9,.62) 100%);"></div>
 
     <!-- Top Glow -->
-    <div style="position:absolute;top:-20%;left:5%;width:60%;height:60%;background:radial-gradient(circle,rgba(0,93,253,.04) 0%,transparent 65%);pointer-events:none;"></div>
+    <div class="hv-glow" style="position:absolute;top:-20%;left:5%;width:60%;height:60%;background:radial-gradient(circle,rgba(0,93,253,.04) 0%,transparent 65%);pointer-events:none;"></div>
 
     <!-- Bottom Glow -->
-    <div style="position:absolute;bottom:5%;right:0%;width:65%;height:55%;background:radial-gradient(circle,rgba(0,72,196,.04) 0%,transparent 65%);pointer-events:none;"></div>
+    <div class="hv-glow" style="position:absolute;bottom:5%;right:0%;width:65%;height:55%;background:radial-gradient(circle,rgba(0,72,196,.04) 0%,transparent 65%);pointer-events:none;"></div>
 
     <!-- Watermark Logo (hidden on phones so the footage reads instead) -->
     <div class="hv-watermark" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72%;opacity:.12;pointer-events:none;">
@@ -1013,7 +1021,7 @@
 
     <!-- Legibility scrim: keeps the display text and stats readable over the
          footage without darkening the upper half of the panel -->
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.78) 0%,rgba(6,6,8,.40) 30%,transparent 60%);pointer-events:none;"></div>
+    <div class="hv-scrim" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.78) 0%,rgba(6,6,8,.40) 30%,transparent 60%);pointer-events:none;"></div>
 
     <!-- Main Display Text -->
     <div class="hv-text"
@@ -1551,7 +1559,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img id="work-hero-img" src="images/projects/alhajun.jpeg" alt="Al Hajun Hajj &amp; Umrah" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:16px;left:16px;pointer-events:none;">
             <span class="tag mb-2 block w-fit">Web App</span>
             <p id="work-hero-label" class="text-white font-bold text-base sm:text-xl">Al Hajun Hajj &amp; Umrah</p>
@@ -1570,7 +1578,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img id="work-small-img" src="images/projects/click-and-go.jpeg" alt="Click and Go" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:14px;left:14px;pointer-events:none;">
             <span class="tag mb-1.5 block w-fit" style="font-size:.6rem;">Web App</span>
             <p id="work-small-label" class="text-white font-bold text-sm sm:text-base">Click and Go</p>
@@ -1589,7 +1597,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img id="work-small2-img" src="images/projects/east-africa-packaging.jpeg" alt="East Africa Packaging Hub" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:14px;left:14px;pointer-events:none;">
             <span class="tag mb-1.5 block w-fit" style="font-size:.6rem;">Web App</span>
             <p id="work-small2-label" class="text-white font-bold text-sm sm:text-base">EA Packaging Hub</p>
@@ -1640,22 +1648,22 @@
     </div>
     <div class="proc-grid">
       <div class="proc-cell r-up">
-        <p class="text-4xl font-black mb-5" style="color:rgba(255,255,255,.05);">01</p>
+        <p class="proc-num text-4xl font-black mb-5" style="color:rgba(255,255,255,.05);">01</p>
         <h3 class="font-bold text-base mb-2">Analyse</h3>
         <p class="text-white/38 text-sm leading-relaxed" style="color:rgba(255,255,255,.38);"> We analyse your business operations, systems, and technical requirements to understand exactly what needs to be built or improved.</p>
       </div>
       <div class="proc-cell r-up">
-        <p class="text-4xl font-black mb-5" style="color:rgba(224,32,32,.12);">02</p>
+        <p class="proc-num text-4xl font-black mb-5" style="color:rgba(224,32,32,.12);">02</p>
         <h3 class="font-bold text-base mb-2">Define</h3>
         <p class="text-white/38 text-sm leading-relaxed" style="color:rgba(255,255,255,.38);">We define the system requirements, workflows, and architecture needed to deliver a scalable and efficient solution.</p>
       </div>
       <div class="proc-cell r-up">
-        <p class="text-4xl font-black mb-5" style="color:rgba(77,141,255,.12);">03</p>
+        <p class="proc-num text-4xl font-black mb-5" style="color:rgba(77,141,255,.12);">03</p>
         <h3 class="font-bold text-base mb-2">Build</h3>
         <p class="text-white/38 text-sm leading-relaxed" style="color:rgba(255,255,255,.38);">We develop software systems, websites, and applications using modern technologies focused on performance and reliability.</p>
       </div>
       <div class="proc-cell r-up">
-        <p class="text-4xl font-black mb-5" style="color:rgba(255,255,255,.05);">04</p>
+        <p class="proc-num text-4xl font-black mb-5" style="color:rgba(255,255,255,.05);">04</p>
         <h3 class="font-bold text-base mb-2">Deploy</h3>
         <p class="text-white/38 text-sm leading-relaxed" style="color:rgba(255,255,255,.38);"> We deploy, maintain, and support your systems with continuous updates, monitoring, and technical support.</p>
       </div>
@@ -1667,29 +1675,29 @@
 <div id="ticker-2" class="overflow-hidden py-3.5" style="border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);">
   <div class="marquee-track rev" style="gap:0;">
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">Software Development</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">Software Development</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.35);">ERP Systems</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.35);">ERP Systems</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">SaaS Solutions</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">SaaS Solutions</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.30);">Web Applications</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.30);">Web Applications</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">Mobile Apps</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">Mobile Apps</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.28);">IT Support</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.28);">IT Support</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">Software Development</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">Software Development</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.32);">ERP Systems</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.32);">ERP Systems</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">SaaS Solutions</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,93,253,.35);">SaaS Solutions</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.30);">Web Applications</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.30);">Web Applications</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">Mobile Apps</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(0,72,196,.35);">Mobile Apps</span><span class="idx px-2">·</span>
 
-    <span style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.28);">IT Support</span><span class="idx px-2">·</span>
+    <span class="tick-word" style="font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;color:rgba(255,255,255,.28);">IT Support</span><span class="idx px-2">·</span>
 
   </div>
 </div>
@@ -1702,10 +1710,10 @@
         <div class="relative about-deco-wrap">
           <div id="about-img" style="aspect-ratio:3/4;background:linear-gradient(135deg,#0e0e14,#1a1a24);border-radius:3px;overflow:hidden;position:relative;">
             <img src="images/favicon.png" alt="StarNabula" loading="lazy" decoding="async" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65%;opacity:.22;filter:saturate(.5);" />
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.72) 0%,transparent 60%);"></div>
+            <div class="about-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.72) 0%,transparent 60%);"></div>
             <div style="position:absolute;bottom:18px;left:18px;">
               <span class="idx block mb-1">NAIROBI, KENYA</span>
-              <p style="font-size:.7rem;color:rgba(255,255,255,.45);">Tech Company · Est. 2020</p>
+              <p class="about-caption" style="font-size:.7rem;color:rgba(255,255,255,.45);">Tech Company · Est. 2020</p>
             </div>
             <!-- split curtains -->
             <div class="img-curtain-l" style="position:absolute;top:0;left:0;width:50%;height:100%;background:#060608;z-index:4;"></div>
@@ -1774,7 +1782,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/alhajun.jpeg" alt="Al Hajun Hajj &amp; Umrah" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Al Hajun Hajj</p></div>
         </div>
       </div>
@@ -1784,7 +1792,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/covercloud.jpeg" alt="Cover Cloud Limited" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Web App</span><p class="text-white font-bold text-xs mt-1">Cover Cloud</p></div>
         </div>
       </div>
@@ -1794,7 +1802,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/click-and-go.jpeg" alt="Click and Go" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Web App</span><p class="text-white font-bold text-xs mt-1">Click and Go</p></div>
         </div>
       </div>
@@ -1804,7 +1812,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/qibla%20homes.jpg" alt="Qibla Homes" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Qibla Homes</p></div>
         </div>
       </div>
@@ -1814,7 +1822,7 @@
           <div class="inner w-full h-full">
             <img src="images/projects/logo.png" alt="Logo Design" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:12%;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Graphics</span><p class="text-white font-bold text-xs mt-1">Logo Design</p></div>
         </div>
       </div>
@@ -1824,7 +1832,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/ansari%20ngo.jpg" alt="Ansar Islamic" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Ansar Islamic</p></div>
         </div>
       </div>
@@ -1836,17 +1844,17 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/EastAfica%20packaging%20.jpg" alt="East Africa Packaging Hub" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">EA Packaging Hub</p></div>
         </div>
       </div>
 
       <div class="pi r-up" data-cat="techsupport">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;background:linear-gradient(135deg,#0a0d16,#101828);border-radius:3px;position:relative;">
+        <div class="zoom-wrap ph-tile" style="aspect-ratio:1/1;background:linear-gradient(135deg,#0a0d16,#101828);border-radius:3px;position:relative;">
           <div class="inner w-full h-full flex items-center justify-center" style="filter:grayscale(25%);">
             <img src="images/favicon.png" alt="" loading="lazy" decoding="async" style="height:40px;opacity:.13;filter:saturate(.3);" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
           <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Tech Support</span><p class="text-white font-bold text-xs mt-1">Event Brochure</p></div>
         </div>
       </div>
@@ -1857,7 +1865,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/skygarden.jpg" alt="Sky Garden London" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">Sky Garden London</p></div>
         </div>
       </div>
@@ -1868,7 +1876,7 @@
           <div class="inner w-full h-full" style="overflow:hidden;position:relative;">
             <img src="images/projects/starnabula.jpg" alt="StarNabula" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Website</span><p class="text-white font-bold text-xs mt-1">StarNabula</p></div>
         </div>
       </div>
@@ -1878,18 +1886,18 @@
       <div class="pi r-up" data-cat="mobile">
         <div class="zoom-wrap" style="aspect-ratio:1/1;border-radius:3px;position:relative;overflow:hidden;background:#0d0d10;cursor:pointer;">
           <div class="inner w-full h-full"><img src="images/projects/mat%20kenya.jpg" alt="Mat Kenya" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;" /></div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;pointer-events:none;"></div>
           <div style="position:absolute;bottom:10px;left:10px;pointer-events:none;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Mobile App</span><p class="text-white font-bold text-xs mt-1">Mat Kenya</p></div>
         </div>
       </div>
 
 
       <div class="pi r-up" data-cat="techsupport">
-        <div class="zoom-wrap" style="aspect-ratio:1/1;background:linear-gradient(135deg,#100d08,#201a10);border-radius:3px;position:relative;">
+        <div class="zoom-wrap ph-tile" style="aspect-ratio:1/1;background:linear-gradient(135deg,#100d08,#201a10);border-radius:3px;position:relative;">
           <div class="inner w-full h-full flex items-center justify-center" style="filter:grayscale(25%);">
             <img src="images/favicon.png" alt="" loading="lazy" decoding="async" style="height:40px;opacity:.13;filter:saturate(.3);" />
           </div>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
+          <div class="card-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);border-radius:3px;"></div>
           <div style="position:absolute;bottom:10px;left:10px;"><span class="tag" style="font-size:.58rem;padding:2px 7px;">Tech Support</span><p class="text-white font-bold text-xs mt-1">Packaging Design</p></div>
         </div>
       </div>
@@ -1950,7 +1958,7 @@
           <img src="images/projects/gallery-reception.jpeg" alt="StarNabula reception" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
         </div>
       </div>
-      <div class="gallery-item zoom-wrap" style="aspect-ratio:4/3;background:linear-gradient(135deg,#100a0a,#1e1010);border-radius:3px;">
+      <div class="gallery-item zoom-wrap ph-tile" style="aspect-ratio:4/3;background:linear-gradient(135deg,#100a0a,#1e1010);border-radius:3px;">
         <div class="inner w-full h-full flex items-center justify-center" style="filter:grayscale(30%);">
           <img src="images/favicon.png" alt="" loading="lazy" decoding="async" style="height:50px;opacity:.15;filter:saturate(.4);" />
         </div>
@@ -2007,7 +2015,7 @@
         <div>
           <input id="cf-name" type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="100"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors w-full"
-            style="border-color:rgba(255,255,255,.13);color:#fff;"
+            style="border-color:var(--field-border);color:var(--fg);"
             onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           />
           <span id="cf-err-name" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;margin-top:4px;display:none;"></span>
@@ -2015,25 +2023,25 @@
         <div>
           <input id="cf-email" type="email" name="email" autocomplete="email" placeholder="Email address" maxlength="254"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors w-full"
-            style="border-color:rgba(255,255,255,.13);color:#fff;"
+            style="border-color:var(--field-border);color:var(--fg);"
             onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           />
           <span id="cf-err-email" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;margin-top:4px;"></span>
         </div>
         <input id="cf-project" type="text" name="project_type" autocomplete="off" placeholder="Project type (Web / App / Brand / Print…)" maxlength="200"
           class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors"
-          style="border-color:rgba(255,255,255,.13);color:#fff;"
+          style="border-color:var(--field-border);color:var(--fg);"
           onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
         />
         <div>
           <textarea id="cf-message" name="message" autocomplete="off" rows="3" placeholder="Tell us about your project" maxlength="3000"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors resize-none w-full"
-            style="border-color:rgba(255,255,255,.13);color:#fff;"
+            style="border-color:var(--field-border);color:var(--fg);"
             onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           ></textarea>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:5px;">
             <span id="cf-err-msg" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;"></span>
-            <span id="cf-char-count" style="font-size:.65rem;letter-spacing:.06em;color:rgba(255,255,255,.22);margin-left:auto;">0 / 3000</span>
+            <span id="cf-char-count" style="font-size:.65rem;letter-spacing:.06em;color:var(--counter);margin-left:auto;">0 / 3000</span>
           </div>
         </div>
 
@@ -2159,6 +2167,6 @@
   }
 })();
 </script>
-<script src="main.js?v=8" defer></script>
+<script src="main.js?v=9" defer></script>
 </body>
 </html>
