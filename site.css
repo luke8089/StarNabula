@@ -496,8 +496,8 @@ html:not([data-theme="light"]) .logo-l, [data-theme="light"] .logo-d { display:n
 .pt-svg { display:block; height:1em; width:auto; margin-block:-.06em; overflow:visible; }
 .pt-svg text { font-family:'Inter',sans-serif; font-size:100px; font-weight:900; letter-spacing:-1px; fill:none; stroke:var(--blue); stroke-width:clamp(1px,.18vw,1.5px); vector-effect:non-scaling-stroke; }
 #pt-e { display:inline-block; transform-origin:50% 0%; will-change:transform; cursor:pointer; margin-left:-.04em; }
-#pt-dot { margin-left:-.09em; }
-#pt-dot text { fill:var(--blue); stroke:none; }
+#pt-dot { margin-left:-.07em; position:relative; z-index:6; pointer-events:none; transform-origin:50% 86.5%; will-change:transform; }
+#pt-dot circle { fill:var(--blue); }
 /* hidden until portfolio.js starts the entrance (html.js is set in the head) */
 .js #portfolio-intro, .js .port-bar { opacity:0; }
 @media (prefers-reduced-motion:reduce) { .js #portfolio-intro, .js .port-bar { opacity:1; } }
