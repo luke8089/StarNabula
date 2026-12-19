@@ -13,7 +13,20 @@ gsap.registerPlugin(ScrollTrigger);
       html.setAttribute('data-theme', 'light');
       localStorage.setItem('snb-theme', 'light');
     }
+    /* keep the mobile browser toolbar in step with the page */
+    const bar = html.getAttribute('data-theme') === 'light' ? '#f5f4f0' : '#080809';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = bar; });
   });
+})();
+
+/* ── NAV BACKDROP ── gives the fixed nav a solid bar once the page scrolls,
+   so its links never sit on top of the content underneath */
+(function() {
+  const nav = document.getElementById('main-nav');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 })();
 
 /* ── FEATURED WORK ROTATION ── */
@@ -285,7 +298,8 @@ function boot() {
   ];
   curtainSelectors.forEach(container => {
     container.style.position = 'relative';
-    const sectionBg = container.closest('#work, #gallery') ? '#060608' : '#080809';
+    /* theme variables, so the curtains match the section in light mode too */
+    const sectionBg = container.closest('#work, #gallery') ? 'var(--bg-alt)' : 'var(--bg)';
     const cl = document.createElement('div');
     cl.style.cssText = `position:absolute;top:0;left:0;width:50%;height:100%;background:${sectionBg};z-index:4;pointer-events:none;`;
     const cr = document.createElement('div');
@@ -755,7 +769,7 @@ function closeMob() {
     msgTextarea.addEventListener('input', function () {
       var len = msgTextarea.value.length;
       charCount.textContent = len + ' / 3000';
-      charCount.style.color = len > 2850 ? '#f87171' : len > 2400 ? '#fb923c' : 'rgba(255,255,255,.22)';
+      charCount.style.color = len > 2850 ? '#f87171' : len > 2400 ? '#fb923c' : 'var(--counter)';
     });
   }
 
@@ -773,7 +787,7 @@ function closeMob() {
   }
   function highlightField(el, bad) {
     if (!el) return;
-    el.style.borderColor = bad ? 'rgba(248,113,113,.8)' : 'rgba(255,255,255,.13)';
+    el.style.borderColor = bad ? 'var(--field-error)' : 'var(--field-border)';
   }
 
   form.addEventListener('submit', async function (e) {
