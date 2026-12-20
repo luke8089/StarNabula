@@ -394,7 +394,7 @@
   <script>(function(){var m={'#about':'/about/','#gallery':'/gallery/','#contact':'/contact/'};if(m[location.hash])location.replace(m[location.hash]);})()</script>
   <!-- apply saved theme before paint to prevent flash -->
   <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='#ebe8e1';});}})()</script>
-  <link rel="stylesheet" href="site.css?v=7" />
+  <link rel="stylesheet" href="site.css?v=8" />
 </head>
 <body>
 
@@ -1230,7 +1230,7 @@
         Tell us what you need and we'll get back to you within 24 hours.
       </p>
     </div>
-    <a href="/contact/" class="btn-outline mag self-start md:self-auto flex items-center gap-3 text-xs font-bold tracking-widest uppercase border px-7 py-4 hover:bg-white hover:text-black transition-all duration-300 r-up" style="border-color:rgba(255,255,255,.2);">
+    <a href="/contact/" data-project-modal class="btn-outline mag self-start md:self-auto flex items-center gap-3 text-xs font-bold tracking-widest uppercase border px-7 py-4 hover:bg-white hover:text-black transition-all duration-300 r-up" style="border-color:rgba(255,255,255,.2);">
       Start a project
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -1332,5 +1332,7 @@
 </script>
 <script src="common.js?v=1" defer></script>
 <script src="main.js?v=13" defer></script>
+<script src="project-modal.js?v=1" defer></script>
+<script src="contact.js?v=1" defer></script>
 </body>
 </html>
