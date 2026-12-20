@@ -7,7 +7,7 @@
    after this file) validates and sends it exactly as it does there. */
 (function () {
   var triggers = document.querySelectorAll('a[data-project-modal]');
-  if (!triggers.length || document.getElementById('contact-form')) return;
+  if (!triggers.length || document.getElementById('contact-form') || !window.snbFold) return;
 
   var field = 'class="pm-field"';
   var err = function (id) { return '<span id="' + id + '" class="pm-err" style="display:none;"></span>'; };
@@ -67,80 +67,17 @@
   var flap  = root.querySelector('.pm-flap');
   var backdrop = root.querySelector('.pm-backdrop');
   var items = root.querySelectorAll('.pm-in');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* keep the part of a polygon where a*x + b*y <= c */
-  function clip(pts, a, b, c) {
-    var out = [];
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], q = pts[(i + 1) % pts.length];
-      var dp = a * p[0] + b * p[1] - c, dq = a * q[0] + b * q[1] - c;
-      if (dp <= 0) out.push(p);
-      if ((dp < 0 && dq > 0) || (dp > 0 && dq < 0)) {
-        var t = dp / (dp - dq);
-        out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-      }
-    }
-    return out;
-  }
-  function poly(pts) {
-    if (pts.length < 3) return 'polygon(0 0, 0 0, 0 0)';
-    return 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
-  }
-
-  /* draw the sheet with its fold line at x + y = s (in px from the top-left corner).
-     The part past the fold is turned back over the open part; its mirror image
-     across the fold is the blue back you see. */
-  var W = 0, H = 0;
-  function draw(s) {
-    var box = [[0, 0], [W, 0], [W, H], [0, H]];
-    var open = clip(box, 1, 1, s);
-    var back = clip(clip(open, -1, 0, H - s), 0, -1, W - s);
-    panel.style.clipPath = panel.style.webkitClipPath = s >= W + H ? 'none' : poly(open);
-    flap.style.clipPath = flap.style.webkitClipPath = poly(back);
-    var c = s / (W + H) * 100;                       /* the fold, along the 135deg gradient */
-    flap.style.background =
-      'linear-gradient(135deg, var(--pm-back-1) ' + Math.max(0, c - 70).toFixed(2) + '%, var(--pm-back-2) ' +
-      Math.max(0, c - 22).toFixed(2) + '%, var(--pm-back-3) ' + Math.max(0, c - 4).toFixed(2) + '%, var(--pm-crease) ' +
-      c.toFixed(2) + '%, var(--pm-crease) 100%)';
-    /* the form fades in as the sheet turns over */
-    var shown = (s - Math.min(W, H) * 0.9) / (W + H - Math.min(W, H) * 0.9);
-    for (var i = 0; i < items.length; i++) {
-      var k = Math.max(0, Math.min(1, shown * 1.6 - i * 0.07));
-      items[i].style.opacity = k;
-      items[i].style.transform = 'translateY(' + ((1 - k) * 10).toFixed(1) + 'px)';
-    }
-  }
-
-  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var run = 0, s = 0;
-  function animate(to, ms, done) {
-    var id = ++run, from = s, t0 = performance.now();
-    if (reduce.matches) ms = 1;
-    (function step(now) {
-      if (id !== run) return;
-      var t = Math.min(1, Math.max(0, (now - t0) / ms));
-      s = from + (to - from) * ease(t);
-      draw(s);
-      if (t < 1) requestAnimationFrame(step); else if (done) done();
-    })(t0);
-  }
+  var fold  = window.snbFold({ stage: stage, panel: panel, flap: flap, items: items });
 
   var opener = null, isOpen = false;
-  function measure() {
-    var r = stage.getBoundingClientRect();
-    W = r.width; H = r.height;
-  }
   function open(from) {
     if (isOpen) return;
     isOpen = true; opener = from || null;
     root.hidden = false;
     document.body.style.overflow = 'hidden';
-    measure();
     form.dataset.shownAt = String(Date.now());
-    s = 0; draw(0);
     root.classList.add('open');
-    animate(W + H, 1400, function () {
+    fold.unfold(1400, function () {
       var name = document.getElementById('cf-name');
       if (name && isOpen) name.focus({ preventScroll: true });
     });
@@ -149,8 +86,7 @@
     if (!isOpen) return;
     isOpen = false;
     root.classList.remove('open');
-    measure();
-    animate(0, 850, function () {
+    fold.fold(850, function () {
       root.hidden = true;
       document.body.style.overflow = '';
       if (sentDone) {                                  /* next time it opens as a fresh form */
@@ -191,9 +127,6 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   window.addEventListener('resize', function () {
-    if (!isOpen) return;
-    var done = s >= W + H - 0.5;
-    measure();
-    if (done) { s = W + H; draw(s); }
+    if (isOpen && fold.isFlat()) fold.redraw();
   });
 })();
