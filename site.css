@@ -557,3 +557,7 @@ a.contact-detail:hover { color:var(--fg); }
 [data-theme="light"] .lb { background:rgba(235,232,225,.96); }
 [data-theme="light"] .lb figcaption, [data-theme="light"] .lb .lb-count { color:rgba(0,0,0,.6); }
 [data-theme="light"] .lb button { color:var(--fg); border-color:rgba(0,0,0,.2); background:rgba(0,0,0,.03); }
+
+/* spot on the full stop that turns as it rolls (added by dot.js) */
+#pt-dot .pt-dot-spot { fill:#fff; opacity:.6; }
+[data-theme="light"] #pt-dot .pt-dot-spot { opacity:.75; }
