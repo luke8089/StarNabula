@@ -1,4 +1,4 @@
-/* StarNabula portfolio page: category filter (shareable as portfolio?cat=websites),
+/* StarNabula portfolio page: category filter (shareable as /portfolio/?cat=websites),
    project counts, and the same reveal animations as the homepage.
    Shared nav, theme, cursor and card clicks come from common.js. */
 /* if GSAP failed to load, show the page without animation */
@@ -68,10 +68,10 @@ gsap.registerPlugin(ScrollTrigger);
   tabs.forEach(t => t.addEventListener('click', () => setUrl(show(t.dataset.f, true))));
 
   /* nav and mobile-menu links to portfolio?cat=… filter in place on this page */
-  document.querySelectorAll('a[href^="portfolio"]').forEach(a => {
+  document.querySelectorAll('a[href^="/portfolio/"]').forEach(a => {
     a.addEventListener('click', e => {
       const url = new URL(a.href, location.href);
-      const page = p => p.replace(/\.html$/, '');   // portfolio and portfolio.html are the same page
+      const page = p => p.replace(/index\.html$/, '').replace(/\/$/, '');   // /portfolio/ and /portfolio/index.html are the same page
       if (page(url.pathname) !== page(location.pathname)) return;
       e.preventDefault();
       if (typeof closeMob === 'function') closeMob();
@@ -81,7 +81,7 @@ gsap.registerPlugin(ScrollTrigger);
     });
   });
 
-  /* initial state from the address, e.g. portfolio?cat=websites */
+  /* initial state from the address, e.g. /portfolio/?cat=websites */
   const startCat = new URLSearchParams(location.search).get('cat');
   setUrl(show(startCat || 'all', false));
   if (startCat && cats.includes(startCat)) requestAnimationFrame(scrollToGrid);
