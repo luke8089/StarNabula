@@ -173,7 +173,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="stylesheet" href="output.css?v=3" />
-  <link rel="stylesheet" href="site.css?v=3" />
+  <link rel="stylesheet" href="site.css?v=4" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -277,6 +277,13 @@
 
 <!-- ════════════ PAGE INTRO ════════════ -->
 <section id="portfolio-intro" class="px-5 sm:px-8 md:px-12 pt-32 md:pt-44 pb-10 md:pb-16">
+  <!-- background: brand star, blue glow and a faint dot grid -->
+  <div class="pt-bg" aria-hidden="true">
+    <div class="pt-glow pt-glow-a"></div>
+    <div class="pt-glow pt-glow-b"></div>
+    <div class="pt-grid"></div>
+    <div class="pt-star-wrap"><img class="pt-star" src="images/star-mark.png" alt="" width="253" height="253" decoding="async" /></div>
+  </div>
   <div class="max-w-6xl mx-auto">
     <nav aria-label="Breadcrumb" class="idx mb-8">
       <a href="./" class="hover:text-white transition-colors">Home</a>
@@ -513,6 +520,6 @@
 </footer>
 
 <script src="common.js?v=1" defer></script>
-<script src="portfolio.js?v=4" defer></script>
+<script src="portfolio.js?v=5" defer></script>
 </body>
 </html>

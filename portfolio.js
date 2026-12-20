@@ -326,6 +326,21 @@ gsap.registerPlugin(ScrollTrigger);
     if (reduceMotion) { gsap.set([intro, bar], { opacity: 1 }); return; }
     gsap.set(swingE, { rotation: 0 });
     dot.shown = false; dot.s = 0; renderDot();
+
+    /* background star: turns in as the page opens, sways slowly, and drifts
+       with the mouse and the scroll like the homepage hero background */
+    const starWrap = document.querySelector('.pt-star-wrap');
+    if (starWrap) {
+      gsap.fromTo('.pt-bg', { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'power2.out' });
+      gsap.fromTo(starWrap, { scale: .8, rotation: -20, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 2.2, ease: 'power3.out', delay: .2 });
+      gsap.to('.pt-star', { rotation: -7, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 2.4 });
+      gsap.to(starWrap, { yPercent: 16, ease: 'none', scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: 1.2 } });
+      document.addEventListener('mousemove', e => {
+        const dx = (e.clientX / innerWidth - .5) * -26, dy = (e.clientY / innerHeight - .5) * -18;
+        gsap.to(starWrap, { x: dx, y: dy, duration: 1.4, ease: 'power1.out', overwrite: 'auto' });
+      });
+    }
+
     gsap.timeline({ defaults: { ease: 'power4.out' } })
       .set([intro, bar], { opacity: 1 })
       .fromTo('#pt1', { y: '110%' }, { y: '0%', duration: 1.1, ease: 'power3.out' })
