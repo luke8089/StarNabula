@@ -1,6 +1,6 @@
 # StarNabula
 
-> StarNabula (registered as StarNabula Ventures Ltd, also known as StarNabula Tech Solutions) is a technology company based in Nairobi, Kenya, founded in 2024. It builds custom software, ERP systems, websites, mobile apps and SaaS products, and provides IT support for businesses in Kenya, East Africa and worldwide.
+> StarNabula (StarNabula Tech Solutions) is a technology company based in Nairobi, Kenya, founded in 2024. It builds custom software, ERP systems, websites, mobile apps and SaaS products, and provides IT support for businesses in Kenya, East Africa and worldwide.
 
 Official website: https://starnabula.co.ke
 
