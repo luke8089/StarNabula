@@ -12,6 +12,19 @@
   var success = document.getElementById('form-success');
   var errBox  = document.getElementById('form-error');
 
+  /* on the contact page itself the form is already here: "Get in touch" glides down to it */
+  if (!document.getElementById('pm')) {
+    document.querySelectorAll('a[data-project-modal]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var first = document.getElementById('cf-name');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 600);
+      });
+    });
+  }
+
   /* live character counter */
   var msgTextarea = document.getElementById('cf-message');
   var charCount   = document.getElementById('cf-char-count');
@@ -129,6 +142,9 @@
         success.style.display = 'block';
         form.reset();
         [nameEl, emailEl, msgEl].forEach(function (el) { highlightField(el, false); });
+        if (charCount) { charCount.textContent = '0 / 3000'; charCount.style.color = 'var(--counter)'; }
+        /* the "Start a project" pop-up listens for this to close itself */
+        form.dispatchEvent(new CustomEvent('snb:sent'));
       } else {
         errBox.textContent = 'Something went wrong. Please try again or email us at info@starnabula.co.ke.';
         errBox.style.display = 'block';

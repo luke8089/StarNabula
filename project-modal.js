@@ -152,9 +152,24 @@
     animate(0, 850, function () {
       root.hidden = true;
       document.body.style.overflow = '';
+      if (sentDone) {                                  /* next time it opens as a fresh form */
+        sentDone = false;
+        document.getElementById('form-success').style.display = 'none';
+      }
       if (opener) opener.focus({ preventScroll: true });
     });
   }
+
+  /* once the message has gone and the visitor has read the confirmation, fold it away */
+  var sentDone = false, sentTimer = 0;
+  var success = document.getElementById('form-success');
+  document.getElementById('contact-form').addEventListener('snb:sent', function () {
+    if (!isOpen) return;
+    sentDone = true;
+    success.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    clearTimeout(sentTimer);
+    sentTimer = setTimeout(function () { if (isOpen) close(); }, 2600);
+  });
 
   triggers.forEach(function (a) {
     a.addEventListener('click', function (e) {
