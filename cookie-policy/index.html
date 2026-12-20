@@ -10,7 +10,7 @@
   <meta name="description" content="StarNabula Cookie & Storage Policy: we don't use tracking cookies. Here's what minimal browser storage we use and why." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://starnabula.co.ke/cookie-policy/" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://starnabula.co.ke/cookie-policy/#webpage", "url": "https://starnabula.co.ke/cookie-policy/", "name": "Cookie & Storage Policy | StarNabula", "description": "StarNabula Cookie & Storage Policy: we don't use tracking cookies. Here's what minimal browser storage we use and why.", "isPartOf": {"@id": "https://starnabula.co.ke/#website"}, "publisher": {"@id": "https://starnabula.co.ke/#organization"}, "breadcrumb": {"@id": "https://starnabula.co.ke/cookie-policy/#breadcrumb"}, "inLanguage": "en-KE"}, {"@type": "BreadcrumbList", "@id": "https://starnabula.co.ke/cookie-policy/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://starnabula.co.ke/"}, {"@type": "ListItem", "position": 2, "name": "Cookie & Storage Policy", "item": "https://starnabula.co.ke/cookie-policy/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://starnabula.co.ke/cookie-policy/#webpage", "url": "https://starnabula.co.ke/cookie-policy/", "name": "Cookie & Storage Policy | StarNabula", "description": "StarNabula Cookie & Storage Policy: we don't use tracking cookies. Here's what minimal browser storage we use and why.", "isPartOf": {"@id": "https://starnabula.co.ke/#website"}, "publisher": {"@id": "https://starnabula.co.ke/#organization"}, "breadcrumb": {"@id": "https://starnabula.co.ke/cookie-policy/#breadcrumb"}, "inLanguage": "en-KE", "dateModified": "2026-12-20"}, {"@type": "BreadcrumbList", "@id": "https://starnabula.co.ke/cookie-policy/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://starnabula.co.ke/"}, {"@type": "ListItem", "position": 2, "name": "Cookie & Storage Policy", "item": "https://starnabula.co.ke/cookie-policy/"}]}]}</script>
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <script>(function(){var t=localStorage.getItem('snb-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -76,6 +76,16 @@
     ::-webkit-scrollbar { width:3px; }
     ::-webkit-scrollbar-track { background:var(--bg); }
     ::-webkit-scrollbar-thumb { background:var(--border-md); border-radius:2px; }
+    /* phones: each storage row becomes a small card with labels */
+    @media (max-width:640px) {
+      .storage-table thead { display:none; }
+      .storage-table, .storage-table tbody, .storage-table tr, .storage-table td { display:block; width:100%; }
+      .storage-table tr { border-bottom:1px solid var(--border-md); padding:12px 0; }
+      .storage-table td { border:0; padding:4px 0; }
+      .storage-table td::before { content:attr(data-label); display:block; font-family:inherit; font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--muted-lo); margin-bottom:2px; }
+      .storage-table td:first-child { font-size:.88rem; padding-top:2px; }
+      .storage-table td:first-child::before { display:none; }
+    }
   </style>
 </head>
 <body>
@@ -104,18 +114,17 @@
 
   <span class="page-label">Legal</span>
   <h1>Cookie &amp; Storage Policy</h1>
-  <span class="effective">Effective: 1 June 2026 &nbsp;·&nbsp; Last updated: June 2026</span>
+  <span class="effective">Effective: 20 December 2026 &nbsp;·&nbsp; Last updated: 20 December 2026</span>
 
   <div class="highlight-box">
-    <p><strong>Short version:</strong> We do not use tracking cookies, analytics, or advertising. The only browser storage we use is a small amount of <strong>localStorage</strong> to remember your preferences on this device; no personal data is ever stored or transmitted via this storage.</p>
+    <p><strong>In short:</strong> this website sets <strong>no cookies</strong> and uses no analytics, advertising or tracking. Your browser keeps a few small, non-personal notes for us, such as your light or dark theme, and none of them ever leave your device.</p>
   </div>
 
-  <h2>1. What Are Cookies?</h2>
-  <p>Cookies are small text files placed on your device by websites. They are commonly used to remember preferences, keep you logged in, and track behaviour across the web.</p>
-  <p>This website does <strong>not set any HTTP cookies</strong>. Instead, we use <strong>browser localStorage</strong>, a client-side storage mechanism that keeps data only on your device and never sends it to a server.</p>
+  <h2>1. Cookies and Similar Technologies</h2>
+  <p>Cookies are small files that websites place on your device, often to track you across the web. This website does <strong>not</strong> set any cookies. Instead it uses your browser's built-in storage (<strong>localStorage</strong>, which stays until you clear it, and <strong>sessionStorage</strong>, which is cleared when you close the tab). These items stay on your device and are never sent to us or to anyone else.</p>
 
-  <h2>2. What We Store &amp; Why</h2>
-  <p>We use four localStorage items. None of them contain personal data.</p>
+  <h2>2. What We Store and Why</h2>
+  <p>We use five small items. None of them contains personal data, and <strong>nothing you type into our forms is ever stored in your browser</strong>.</p>
 
   <table class="storage-table">
     <thead>
@@ -123,83 +132,90 @@
         <th>Key</th>
         <th>Purpose</th>
         <th>Data stored</th>
+        <th>Kept</th>
         <th>Type</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>snb-theme</td>
-        <td>Remembers your preferred colour theme (dark or light) so it persists across visits without a flash of the wrong theme.</td>
-        <td>String: <code>"dark"</code> or <code>"light"</code></td>
-        <td><span class="badge">Preference</span></td>
+        <td data-label="Key">snb-theme</td>
+        <td data-label="Purpose">Remembers whether you chose the dark or light theme, so pages open in your theme without a flash.</td>
+        <td data-label="Data stored"><code>"dark"</code> or <code>"light"</code></td>
+        <td data-label="Kept">Until you clear it (localStorage)</td>
+        <td data-label="Type"><span class="badge">Preference</span></td>
       </tr>
       <tr>
-        <td>snb-v</td>
-        <td>Records that you have visited the site before, so the intro loading animation is skipped on return visits.</td>
-        <td>String: <code>"1"</code></td>
-        <td><span class="badge">Session state</span></td>
+        <td data-label="Key">snb-v</td>
+        <td data-label="Purpose">Notes that the intro animation has played, so it is skipped for the rest of your visit.</td>
+        <td data-label="Data stored"><code>"1"</code></td>
+        <td data-label="Kept">Until you close the tab (sessionStorage)</td>
+        <td data-label="Type"><span class="badge grey">Functional</span></td>
       </tr>
       <tr>
-        <td>snb-work-lead</td>
-        <td>Tracks which featured project was last shown in the "Recent Projects" section so they rotate on each visit.</td>
-        <td>Number: <code>0</code>, <code>1</code>, or <code>2</code></td>
-        <td><span class="badge">UI state</span></td>
+        <td data-label="Key">snb-work-lead</td>
+        <td data-label="Purpose">Rotates which featured project leads the home page, so returning visitors see something new.</td>
+        <td data-label="Data stored"><code>0</code>, <code>1</code> or <code>2</code></td>
+        <td data-label="Kept">Until you clear it (localStorage)</td>
+        <td data-label="Type"><span class="badge grey">Functional</span></td>
       </tr>
       <tr>
-        <td>snb-last-submit</td>
-        <td>Stores the timestamp of your last contact form submission to prevent rapid repeated submissions (rate limiting). No personal data, only a Unix timestamp number.</td>
-        <td>Number (Unix timestamp)</td>
-        <td><span class="badge grey">Security</span></td>
+        <td data-label="Key">snb-last-submit</td>
+        <td data-label="Purpose">The time of the last enquiry sent from this browser, to enforce the limit of one message a minute.</td>
+        <td data-label="Data stored">A timestamp only</td>
+        <td data-label="Kept">Until you clear it (localStorage)</td>
+        <td data-label="Type"><span class="badge">Security</span></td>
+      </tr>
+      <tr>
+        <td data-label="Key">snb-sends</td>
+        <td data-label="Purpose">The times of up to five enquiries in the last 24 hours, to enforce the daily limit and stop spam.</td>
+        <td data-label="Data stored">Timestamps only</td>
+        <td data-label="Kept">Entries older than 24 hours are discarded (localStorage)</td>
+        <td data-label="Type"><span class="badge">Security</span></td>
       </tr>
     </tbody>
   </table>
 
-  <p>All of the above are stored <strong>locally on your device only</strong>. They are not accessible to any third party, are not transmitted to our servers, and do not contain personally identifiable information.</p>
-
-  <h2>3. What We Do NOT Use</h2>
-  <p>We confirm that this website does not use:</p>
+  <h2>3. What We Do Not Use</h2>
   <ul>
+    <li>Cookies of any kind, first-party or third-party</li>
     <li>Google Analytics or any other analytics platform</li>
-    <li>Facebook Pixel or any advertising tracking</li>
-    <li>Session cookies or persistent HTTP cookies</li>
-    <li>Third-party retargeting or remarketing scripts</li>
-    <li>Social media tracking pixels</li>
-    <li>Heatmap or session recording tools</li>
+    <li>Advertising, retargeting or remarketing tags</li>
+    <li>Facebook (Meta) Pixel or other social media tracking pixels</li>
+    <li>Heatmaps, session recording or fingerprinting</li>
     <li>Any form of cross-site tracking</li>
   </ul>
 
-  <h2>4. Third-Party Resources</h2>
-  <p>Our website loads resources from the following third-party CDNs. These third parties may log standard server access data (IP address, request URL, timestamp) as part of normal CDN operation, but we do not receive this data and it is governed by their own policies:</p>
+  <h2>4. Third-Party Services</h2>
+  <p>To display the website, your browser loads a few resources from trusted providers. Like any web server, they receive standard technical data (such as your IP address and browser type) to deliver them, under their own policies:</p>
   <ul>
-    <li><strong>Google Fonts</strong> (fonts.googleapis.com): loads our web fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
-    <li><strong>Cloudflare CDN</strong> (cdnjs.cloudflare.com): loads the GSAP animation library. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a></li>
-    <li><strong>Web3Forms</strong> (api.web3forms.com): processes contact form submissions. Only triggered when you submit the form. <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms Privacy Policy</a></li>
-    <li><strong>GitHub Pages</strong>: hosts this website. GitHub may log IP addresses in access logs. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a></li>
+    <li><strong>GitHub Pages</strong> hosts this website (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>);</li>
+    <li><strong>Google Fonts</strong> (fonts.googleapis.com and fonts.gstatic.com) supplies our typefaces (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>);</li>
+    <li><strong>Cloudflare cdnjs</strong> supplies the animation library, checked against a fixed fingerprint before it runs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>);</li>
+    <li><strong>Web3Forms</strong> delivers your enquiry to us, and is contacted only when you send a form (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms Privacy Policy</a>).</li>
   </ul>
-  <p>We have no control over how these third parties process data. We have loaded Google Fonts and GSAP using asynchronous loading techniques to minimise performance impact, and we only connect to Web3Forms when you actively submit the contact form.</p>
+  <p>Our pages carry a Content Security Policy that only allows resources from these sources. Links to WhatsApp, social media and client websites connect you to those services only when you click them, and their own cookies and policies then apply.</p>
 
-  <h2>5. How to Clear Our Stored Data</h2>
-  <p>You can remove all localStorage data we have stored at any time through your browser settings:</p>
+  <h2>5. Managing or Clearing Storage</h2>
+  <p>You can clear these items at any time in your browser settings, or browse in a private window so that nothing is kept after you close it:</p>
   <ul>
-    <li><strong>Chrome/Brave:</strong> Settings → Privacy and Security → Clear browsing data → Site data</li>
+    <li><strong>Chrome / Brave / Edge:</strong> Settings → Privacy → Clear browsing data → Cookies and site data</li>
     <li><strong>Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data → Clear Data</li>
-    <li><strong>Safari:</strong> Preferences → Privacy → Manage Website Data</li>
-    <li><strong>Edge:</strong> Settings → Privacy, search, and services → Clear browsing data</li>
+    <li><strong>Safari:</strong> Settings → Privacy → Manage Website Data</li>
   </ul>
-  <p>Clearing this data will reset your theme preference to dark mode and show the intro animation on your next visit, both of which are minor inconveniences with no other consequences.</p>
+  <p>The website works fully without this storage; it simply forgets your theme choice and replays the intro animation.</p>
 
   <h2>6. Legal Basis</h2>
-  <p>The localStorage items described above are <strong>strictly necessary</strong> for the website to function as designed (theme persistence, animation control) or relate to security (rate limiting). They do not require your consent under the Kenya Data Protection Act 2019 or the EU ePrivacy Directive as they contain no personal data and serve only functional purposes.</p>
-  <p>If you have any concerns, please contact us using the details below.</p>
+  <p>These items are strictly necessary for features you use (your theme, the page animation) or for security (spam limits), and they contain no personal data, so they do not require consent under the Kenya Data Protection Act, 2019 or similar laws such as the EU ePrivacy rules. If we ever introduce analytics or any non-essential cookies, we will ask for your consent first and update this policy.</p>
 
   <h2>7. Changes to This Policy</h2>
-  <p>We may update this policy if we change the way we use storage. The "Last updated" date at the top of this page reflects the most recent revision. We encourage you to check this page periodically.</p>
+  <p>We will update this policy if the way we use storage changes. The date at the top shows the latest version.</p>
 
   <h2>8. Contact</h2>
   <div class="contact-box">
     <p><strong>StarNabula Ventures Ltd</strong><br />
-    Westlands, Redhill Road, Nairobi, Kenya<br />
+    Redhill Road, Westlands, Nairobi, Kenya<br />
     Email: <a href="mailto:info@starnabula.co.ke">info@starnabula.co.ke</a><br />
+    Phone / WhatsApp: <a href="tel:+254751277637">+254 751 277 637</a><br />
     Website: <a href="https://starnabula.co.ke">starnabula.co.ke</a></p>
   </div>
 </main>
