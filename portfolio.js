@@ -28,11 +28,8 @@ gsap.registerPlugin(ScrollTrigger);
   let onCountChange = () => {};   // set by the full-stop animation below
   const inCat = f => items.filter(el => f === 'all' || el.dataset.cat === f);
 
-  /* counts on each tab and in the intro */
+  /* counts on each tab (the intro totals are fixed company figures in the HTML) */
   tabs.forEach(t => { t.querySelector('.ftab-count').textContent = inCat(t.dataset.f).length; });
-  document.querySelectorAll('.port-stat[data-stat]').forEach(el => {
-    el.textContent = inCat(el.dataset.stat).length;
-  });
 
   function show(f, animate) {
     if (!cats.includes(f)) f = 'all';
