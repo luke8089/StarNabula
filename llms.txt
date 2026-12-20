@@ -17,7 +17,7 @@ The company's old domain, starnabula.tech, is no longer used and now redirects t
 ## Contact
 
 - Phone and WhatsApp: +254 751 277 637
-- Email: starnabula18@gmail.com
+- Email: info@starnabula.co.ke
 - Office: Redhill Road, Westlands, Nairobi, Kenya
 - Hours: Monday to Friday 08:00–18:00, Saturday 09:00–13:00 (East Africa Time)
 - Languages: English and Swahili
@@ -25,7 +25,8 @@ The company's old domain, starnabula.tech, is no longer used and now redirects t
 
 ## Pages
 
-- [Home](https://starnabula.co.ke/): services, about, portfolio, gallery and contact details
+- [Home](https://starnabula.co.ke/): services, about, selected work, gallery and contact details
+- [Portfolio](https://starnabula.co.ke/portfolio): all projects (websites, web apps, mobile apps, graphics and tech support), filterable by category
 - [Privacy Policy](https://starnabula.co.ke/privacy-policy): how personal data is handled under the Kenya Data Protection Act 2019
 - [Terms & Conditions](https://starnabula.co.ke/terms): terms for using the website and engaging StarNabula's services
 - [Cookie Policy](https://starnabula.co.ke/cookie-policy): how the website uses cookies
