@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-YE9ePP2ZgN9P04U9gY6pLY+vQXy1/FPwDQdLr1B3GNk=' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact | StarNabula: Start a Project in Nairobi</title>
   <meta name="description" content="Contact StarNabula in Westlands, Nairobi: call or WhatsApp +254 751 277 637, email info@starnabula.co.ke, or send us your project brief." />
@@ -79,9 +81,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="stylesheet" href="/output.css?v=4" />
-  <link rel="stylesheet" href="/site.css?v=8" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="/site.css?v=10" />
+  <script integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   <!-- apply saved theme before paint to prevent flash -->
@@ -160,7 +162,7 @@
   </div>
 
   <div class="flex items-center gap-3">
-    <a href="/contact/" class="nav-cta hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
+    <a href="/contact/" data-project-modal class="nav-cta hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
       Get in touch
     </a>
     <!-- theme toggle -->
@@ -245,7 +247,7 @@
       </div>
     </div>
 
-      <form id="contact-form" class="flex flex-col gap-5 r-up" novalidate>
+      <form id="contact-form" class="flex flex-col gap-5 r-up" method="post" action="https://api.web3forms.com/submit" novalidate>
         <!-- Web3Forms access key - get yours free at web3forms.com -->
         <input type="hidden" name="access_key" value="a73e5c90-72f9-490c-bf2b-79aff099842e" />
         <input type="hidden" name="subject" value="New Project Enquiry | StarNabula" />
@@ -254,31 +256,30 @@
         <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <div>
-          <input id="cf-name" type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="100"
+          <input id="cf-name" required type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="100"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors w-full"
             style="border-color:var(--field-border);color:var(--fg);"
-            onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           />
           <span id="cf-err-name" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;margin-top:4px;display:none;"></span>
         </div>
         <div>
-          <input id="cf-email" type="email" name="email" autocomplete="email" placeholder="Email address" maxlength="254"
+          <input id="cf-email" required type="email" name="email" autocomplete="email" placeholder="Email address" maxlength="254"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors w-full"
             style="border-color:var(--field-border);color:var(--fg);"
-            onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           />
           <span id="cf-err-email" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;margin-top:4px;"></span>
         </div>
-        <input id="cf-project" type="text" name="project_type" autocomplete="off" placeholder="Project type (Web / App / Brand / Print…)" maxlength="200"
-          class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors"
-          style="border-color:var(--field-border);color:var(--fg);"
-          onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
-        />
         <div>
-          <textarea id="cf-message" name="message" autocomplete="off" rows="3" placeholder="Tell us about your project" maxlength="3000"
+          <input id="cf-project" type="text" name="project_type" autocomplete="off" placeholder="Project type (Web / App / Brand / Print…)" maxlength="200"
+          class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors w-full"
+          style="border-color:var(--field-border);color:var(--fg);"
+        />
+          <span id="cf-err-project" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;margin-top:4px;"></span>
+        </div>
+        <div>
+          <textarea id="cf-message" required name="message" autocomplete="off" rows="3" placeholder="Tell us about your project" maxlength="3000"
             class="bg-transparent border-b pb-3 text-sm text-white outline-none transition-colors resize-none w-full"
             style="border-color:var(--field-border);color:var(--fg);"
-            onfocus="this.style.borderColor='rgba(255,255,255,.45)'" onblur="this.style.borderColor='rgba(255,255,255,.13)'"
           ></textarea>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:5px;">
             <span id="cf-err-msg" style="display:none;font-size:.67rem;color:#f87171;letter-spacing:.05em;"></span>
@@ -288,7 +289,7 @@
 
         <!-- Privacy consent -->
         <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
-          <input id="cf-consent" type="checkbox" style="margin-top:2px;accent-color:#005dfd;flex-shrink:0;" />
+          <input id="cf-consent" type="checkbox" required style="margin-top:2px;accent-color:#005dfd;flex-shrink:0;" />
           <span style="font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.6;">
             I have read and agree to the
             <a href="/privacy-policy/" style="color:rgba(255,255,255,.6);text-decoration:underline;text-underline-offset:2px;">Privacy Policy</a>.
@@ -352,6 +353,6 @@
 
 <script src="/common.js?v=1" defer></script>
 <script src="/page.js?v=2" defer></script>
-<script src="/contact.js?v=1" defer></script>
+<script src="/contact.js?v=4" defer></script>
 </body>
 </html>

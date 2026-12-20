@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-YE9ePP2ZgN9P04U9gY6pLY+vQXy1/FPwDQdLr1B3GNk=' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Portfolio | StarNabula: Websites, Apps &amp; Software from Nairobi</title>
   <meta name="description" content="Selected work by StarNabula: websites, web apps, mobile apps, brand graphics and IT support for businesses and institutions in Kenya and beyond." />
@@ -173,9 +175,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="stylesheet" href="/output.css?v=4" />
-  <link rel="stylesheet" href="/site.css?v=8" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="/site.css?v=10" />
+  <script integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   <!-- apply saved theme before paint to prevent flash -->
@@ -254,7 +256,7 @@
   </div>
 
   <div class="flex items-center gap-3">
-    <a href="/contact/" class="nav-cta hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
+    <a href="/contact/" data-project-modal class="nav-cta hidden md:block text-xs font-bold tracking-widest uppercase border border-white/18 px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300" style="border-color:rgba(255,255,255,.18);">
       Get in touch
     </a>
     <!-- theme toggle -->
@@ -522,7 +524,7 @@
 <script src="/common.js?v=1" defer></script>
 <script src="/dot.js?v=3" defer></script>
 <script src="/portfolio.js?v=8" defer></script>
-<script src="/project-modal.js?v=1" defer></script>
-<script src="/contact.js?v=1" defer></script>
+<script src="/project-modal.js?v=4" defer></script>
+<script src="/contact.js?v=4" defer></script>
 </body>
 </html>
