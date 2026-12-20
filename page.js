@@ -73,19 +73,42 @@ gsap.registerPlugin(ScrollTrigger);
       .to(swingE, { rotation: -1.5, duration: 1.8, ease: 'sine.inOut' })
       .to(swingE, { rotation:  1.5, duration: 2.4, ease: 'sine.inOut', repeat: -1, yoyo: true });
   }
-  function swing() {
+  /* positive rotation swings the bottom left, negative swings it right (towards the dot);
+     the first swing goes right and knocks the full stop off */
+  function swing(first) {
     gsap.killTweensOf(swingE);
-    gsap.timeline({ defaults: { ease: 'sine.inOut' }, onComplete: idleE })
-      .to(swingE, { rotation:  22, duration: 0.38, ease: 'power2.out' })
-      .to(swingE, { rotation: -15, duration: 1.0  })
-      .to(swingE, { rotation:  11, duration: 1.05 })
-      .to(swingE, { rotation:  -7, duration: 1.1  })
-      .to(swingE, { rotation:   5, duration: 1.15 })
-      .to(swingE, { rotation:  -3, duration: 1.25 })
-      .to(swingE, { rotation:   1, duration: 1.4  })
+    const tl = gsap.timeline({ defaults: { ease: 'sine.inOut' }, onComplete: idleE });
+    if (first) tl.to(swingE, { rotation: -22, duration: 0.4, ease: 'power2.out' }).add(() => dotCtl && dotCtl.knock(), 0.13);
+    else tl.to(swingE, { rotation: 22, duration: 0.38, ease: 'power2.out' });
+    const k = first ? -1 : 1;
+    tl.to(swingE, { rotation: -15 * k, duration: 1.0  })
+      .to(swingE, { rotation:  11 * k, duration: 1.05 })
+      .to(swingE, { rotation:  -7 * k, duration: 1.1  })
+      .to(swingE, { rotation:   5 * k, duration: 1.15 })
+      .to(swingE, { rotation:  -3 * k, duration: 1.25 })
+      .to(swingE, { rotation:   1 * k, duration: 1.4  })
       .to(swingE, { rotation:   0, duration: 1.6, ease: 'power1.out' });
   }
-  if (swingE) swingE.addEventListener('pointerdown', swing);
+  const dotReady = () => dotCtl && dotCtl.dot.state === 'rest' && dotCtl.dot.shown;
+  if (swingE) swingE.addEventListener('pointerdown', () => swing(dotReady()));
+
+  /* the full stop (physics in dot.js): knocked off by the swing, it bounces off
+     the intro text and rolls to a stop beside the numbers; on phones, where the
+     numbers sit below the text, it settles on the intro text */
+  const leadEl = document.getElementById('pt-lead');
+  const dotCtl = (dotSvg && leadEl && window.snbDot) ? window.snbDot({
+    svg: dotSvg,
+    lead: leadEl,
+    rest(h, lead) {
+      const stats = [...document.querySelectorAll('.page-intro .port-stat')].map(el => el.parentElement.getBoundingClientRect());
+      if (stats.length && stats[0].left > lead.right && stats[0].top < lead.bottom) {
+        const floor = Math.max(...stats.map(r => r.bottom));
+        return { x: stats[0].left - 16 - h.r, y: floor, wall: stats[0].left - h.r - 2, onLead: false };
+      }
+      return { x: lead.right - h.r * 3, y: lead.top, wall: lead.right - h.r, onLead: true };
+    },
+    surfaces: () => document.querySelectorAll('.page-intro .port-stat')
+  }) : null;
 
   /* contact: the NG of "something" breaks off and hangs, as on the old homepage section */
   function idleNg() {
@@ -195,7 +218,7 @@ gsap.registerPlugin(ScrollTrigger);
   navIn();
   interReady().then(() => {
     fitWords();
-    if (dotSvg) gsap.set(dotSvg, { scale: 0, transformOrigin: '50% 86.5%' });
+    if (dotCtl) dotCtl.hide();
 
     /* background star, as on the portfolio page */
     const starWrap = document.querySelector('.pt-star-wrap');
@@ -217,8 +240,8 @@ gsap.registerPlugin(ScrollTrigger);
 
     if (document.getElementById('pt-word')) {
       tl.add(drawLetters(), 'draw')
-        .add(() => { if (dotSvg) gsap.to(dotSvg, { scale: 1, duration: .5, ease: 'back.out(3)' }); }, '>')
-        .add(swing, '>+0.1');
+        .add(() => { if (dotCtl) dotCtl.pop(); }, '>')
+        .add(() => swing(dotReady()), '>+0.5');
     }
     if (ng) {
       tl.fromTo('.contact-title .ct-outline', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'power2.inOut', clearProps: 'clipPath' }, 'draw')
