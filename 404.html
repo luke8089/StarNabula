@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, follow" />
-  <meta http-equiv="refresh" content="0; url=/" />
   <title>StarNabula</title>
+  <script>
+    /* Old addresses keep working: /portfolio.html?cat=x -> /portfolio/?cat=x,
+       /about -> /about/, anything unknown -> home */
+    (function () {
+      var pages = ['portfolio', 'about', 'gallery', 'contact', 'privacy-policy', 'terms', 'cookie-policy'];
+      var name = location.pathname.replace(/^\/+|\/+$/g, '').replace(/(\/index)?\.html$/, '');
+      var to = pages.indexOf(name) > -1 ? '/' + name + '/' + location.search + location.hash : '/';
+      location.replace(to);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>
 </head>
-<body>
-  <script>window.location.replace('/');</script>
-</body>
+<body></body>
 </html>

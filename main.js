@@ -238,23 +238,12 @@ function boot() {
     { opacity:0, y:44 },
     { opacity:1, y:0, duration:.85, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 90%', toggleActions:'play none none none' }}));
 
-  /* about image - split curtain reveal (left half top→bottom, right half bottom→top) */
-  gsap.timeline({
-    scrollTrigger:{ trigger:'#about-img', start:'top 82%', toggleActions:'play none none none' }
-  })
-  .to('#about-img .img-curtain-l', { yPercent:  100, duration: 1.35, ease:'power3.inOut' }, 0)
-  .to('#about-img .img-curtain-r', { yPercent: -100, duration: 1.35, ease:'power3.inOut' }, 0);
-
-  /* universal split-curtain reveal - work, portfolio, gallery */
-  const curtainSelectors = [
-    ...document.querySelectorAll('#work .zoom-wrap'),
-    ...document.querySelectorAll('#portfolio .zoom-wrap'),
-    ...document.querySelectorAll('#gallery .gallery-item')
-  ];
+  /* split-curtain reveal on the featured work */
+  const curtainSelectors = [...document.querySelectorAll('#work .zoom-wrap')];
   curtainSelectors.forEach(container => {
     container.style.position = 'relative';
     /* theme variables, so the curtains match the section in light mode too */
-    const sectionBg = container.closest('#work, #gallery') ? 'var(--bg-alt)' : 'var(--bg)';
+    const sectionBg = 'var(--bg-alt)';
     const cl = document.createElement('div');
     cl.style.cssText = `position:absolute;top:0;left:0;width:50%;height:100%;background:${sectionBg};z-index:4;pointer-events:none;`;
     const cr = document.createElement('div');
@@ -266,31 +255,6 @@ function boot() {
     })
     .to(cl, { yPercent:  100, duration: 1.35, ease:'power3.inOut' }, 0)
     .to(cr, { yPercent: -100, duration: 1.35, ease:'power3.inOut' }, 0);
-  });
-
-  /* about heading - same left-to-right unfold as hero tagline */
-  gsap.fromTo('#about-heading',
-    { clipPath:'inset(0 100% 0 0)' },
-    { clipPath:'inset(0 0% 0 0)', duration:2.2, ease:'power2.inOut',
-      scrollTrigger:{ trigger:'#about-heading', start:'top 85%', toggleActions:'play none none none' }});
-
-  /* contact "NG" - breaks off, swings right→left, settles broken at 90° */
-  gsap.set('#contact-ng', { rotation: 145 });
-  ScrollTrigger.create({
-    trigger: '#contact-ng', start: 'top 88%', once: true,
-    onEnter() {
-      gsap.timeline({ defaults:{ ease:'sine.inOut' } })
-        .to('#contact-ng', { rotation:  35, duration: 1.0,  ease:'power2.out' })
-        .to('#contact-ng', { rotation: 125, duration: 1.0  })
-        .to('#contact-ng', { rotation:  62, duration: 1.05 })
-        .to('#contact-ng', { rotation: 108, duration: 1.1  })
-        .to('#contact-ng', { rotation:  76, duration: 1.1  })
-        .to('#contact-ng', { rotation:  98, duration: 1.15 })
-        .to('#contact-ng', { rotation:  84, duration: 1.2  })
-        .to('#contact-ng', { rotation:  93, duration: 1.3  })
-        .to('#contact-ng', { rotation:  90, duration: 1.6,  ease:'power1.out',
-          onComplete: startNgIdle });
-    }
   });
 
   /* process "wo" - breaks off left, pivot bottom-right, settles broken at -90° */
@@ -338,9 +302,6 @@ function boot() {
       let n=0; const iv=setInterval(()=>{ n+=Math.ceil(t/38); if(n>=t){n=t;clearInterval(iv);} el.textContent=n; },32);
     }});
   });
-
-  /* cta parallax */
-  gsap.to('.cta-title',{ y:-36, ease:'none', scrollTrigger:{ trigger:'#contact', scrub:1.4, start:'top bottom', end:'bottom top' }});
 
 }
 
@@ -457,15 +418,6 @@ function startWoIdle() {
     .to(el, { rotation: -91.5, duration: 2.4, ease:'sine.inOut', repeat:-1, yoyo:true });
 }
 
-/* ── CONTACT-NG IDLE SWAY ── */
-function startNgIdle() {
-  const el = document.getElementById('contact-ng');
-  gsap.killTweensOf(el);
-  gsap.timeline()
-    .to(el, { rotation: 88.5, duration: 1.8, ease:'sine.inOut' })
-    .to(el, { rotation: 91.5, duration: 2.4, ease:'sine.inOut', repeat:-1, yoyo:true });
-}
-
 /* ── PROCESS-WO INTERACTIVE PENDULUM ── */
 (function () {
   const el = document.getElementById('process-wo');
@@ -481,24 +433,6 @@ function startNgIdle() {
       .to(el, { rotation:  -83, duration: 1.2  })
       .to(el, { rotation:  -94, duration: 1.3  })
       .to(el, { rotation:  -90, duration: 1.6,  ease:'power1.out' });
-  });
-})();
-
-/* ── CONTACT-NG INTERACTIVE PENDULUM ── */
-(function () {
-  const el = document.getElementById('contact-ng');
-  if (!el) return;
-  el.addEventListener('pointerdown', function swingNg() {
-    gsap.killTweensOf(el);
-    gsap.timeline({ defaults:{ ease:'sine.inOut' }, onComplete: startNgIdle })
-      .to(el, { rotation: 118, duration: 0.38, ease:'power2.out' })
-      .to(el, { rotation:  66, duration: 1.0  })
-      .to(el, { rotation: 108, duration: 1.05 })
-      .to(el, { rotation:  76, duration: 1.1  })
-      .to(el, { rotation: 100, duration: 1.15 })
-      .to(el, { rotation:  83, duration: 1.2  })
-      .to(el, { rotation:  94, duration: 1.3  })
-      .to(el, { rotation:  90, duration: 1.6,  ease:'power1.out' });
   });
 })();
 
@@ -666,152 +600,9 @@ function startNgIdle() {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
-  /* CTA inside the modal scrolls to #contact - close first */
-  modal.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  /* links inside the modal close it first */
+  modal.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', closeModal);
-  });
-})();
-
-/* ── CONTACT FORM - WEB3FORMS ── */
-(function () {
-  var form    = document.getElementById('contact-form');
-  var btn     = document.getElementById('form-btn');
-  var label   = document.getElementById('form-btn-label');
-  var arrow   = document.getElementById('form-btn-arrow');
-  var spin    = document.getElementById('form-btn-spin');
-  var success = document.getElementById('form-success');
-  var errBox  = document.getElementById('form-error');
-
-  /* live character counter */
-  var msgTextarea = document.getElementById('cf-message');
-  var charCount   = document.getElementById('cf-char-count');
-  if (msgTextarea && charCount) {
-    msgTextarea.addEventListener('input', function () {
-      var len = msgTextarea.value.length;
-      charCount.textContent = len + ' / 3000';
-      charCount.style.color = len > 2850 ? '#f87171' : len > 2400 ? '#fb923c' : 'var(--counter)';
-    });
-  }
-
-  function showFieldErr(id, msg) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = msg;
-    el.style.display = 'block';
-  }
-  function clearFieldErr(id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = '';
-    el.style.display = 'none';
-  }
-  function highlightField(el, bad) {
-    if (!el) return;
-    el.style.borderColor = bad ? 'var(--field-error)' : 'var(--field-border)';
-  }
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-
-    var nameEl    = document.getElementById('cf-name');
-    var emailEl   = document.getElementById('cf-email');
-    var msgEl     = document.getElementById('cf-message');
-    var consentEl = document.getElementById('cf-consent');
-
-    var name    = nameEl ? nameEl.value.trim() : '';
-    var email   = emailEl ? emailEl.value.trim() : '';
-    var msg     = msgEl ? msgEl.value.trim() : '';
-    var consent = consentEl ? consentEl.checked : false;
-
-    /* clear previous feedback */
-    ['cf-err-name','cf-err-email','cf-err-msg','cf-err-consent'].forEach(clearFieldErr);
-    [nameEl, emailEl, msgEl].forEach(function (el) { highlightField(el, false); });
-    success.style.display = 'none';
-    errBox.style.display  = 'none';
-    errBox.textContent    = '';
-
-    var valid = true;
-
-    /* name */
-    if (name.length < 2) {
-      showFieldErr('cf-err-name', 'Please enter your full name (at least 2 characters).');
-      highlightField(nameEl, true);
-      valid = false;
-    } else if (name.length > 100) {
-      showFieldErr('cf-err-name', 'Name must be under 100 characters.');
-      highlightField(nameEl, true);
-      valid = false;
-    } else if (/^\d+$/.test(name)) {
-      showFieldErr('cf-err-name', 'Please enter a real name.');
-      highlightField(nameEl, true);
-      valid = false;
-    }
-
-    /* email */
-    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!email || !emailRe.test(email)) {
-      showFieldErr('cf-err-email', 'Please enter a valid email address.');
-      highlightField(emailEl, true);
-      valid = false;
-    }
-
-    /* message */
-    if (msg.length < 10) {
-      showFieldErr('cf-err-msg', 'Please describe your project (at least 10 characters).');
-      highlightField(msgEl, true);
-      valid = false;
-    } else if (msg.length > 3000) {
-      showFieldErr('cf-err-msg', 'Message must be under 3,000 characters.');
-      highlightField(msgEl, true);
-      valid = false;
-    }
-
-    /* privacy consent */
-    if (!consent) {
-      showFieldErr('cf-err-consent', 'Please agree to the Privacy Policy to continue.');
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    /* rate limit - 60 s between submissions */
-    var lastSent = parseInt(localStorage.getItem('snb-last-submit') || '0', 10);
-    var remaining = 60000 - (Date.now() - lastSent);
-    if (remaining > 0) {
-      errBox.textContent = 'Please wait ' + Math.ceil(remaining / 1000) + ' seconds before sending another message.';
-      errBox.style.display = 'block';
-      return;
-    }
-
-    /* send */
-    label.textContent   = 'Sending…';
-    arrow.style.display = 'none';
-    spin.style.display  = 'block';
-    btn.disabled        = true;
-
-    try {
-      var data = new FormData(form);
-      var res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-      var json = await res.json();
-
-      if (json.success) {
-        localStorage.setItem('snb-last-submit', String(Date.now()));
-        success.style.display = 'block';
-        form.reset();
-        [nameEl, emailEl, msgEl].forEach(function (el) { highlightField(el, false); });
-      } else {
-        errBox.textContent = 'Something went wrong. Please try again or email us at info@starnabula.co.ke.';
-        errBox.style.display = 'block';
-      }
-    } catch (_) {
-      errBox.textContent = 'Connection error. Check your internet and try again.';
-      errBox.style.display = 'block';
-    } finally {
-      label.textContent   = 'Send Message';
-      arrow.style.display = 'block';
-      spin.style.display  = 'none';
-      btn.disabled        = false;
-    }
   });
 })();
 
